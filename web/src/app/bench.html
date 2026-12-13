@@ -1,0 +1,73 @@
+<h1>Benchmark</h1>
+@if (bench.isLoading()) {
+  <p class="state loading" role="status">Loading the latest run</p>
+} @else if (b(); as b) {
+  @if (pick(); as p) {
+    <p class="lead">The cheapest configuration that keeps quality is <strong>{{ p.name }}</strong>:
+      {{ p.rec.cost_per_brief | currency: 'USD' : 'symbol' : '1.4-4' }} a brief, {{ p.ratio | percent }} of what {{ b.baseline }} costs,
+      and it finds {{ p.rec.recall | percent }} of the planted issues against {{ p.base.recall | percent }}.</p>
+  } @else {
+    <p class="lead">No cheaper configuration keeps the quality of {{ b.baseline }} in this run.</p>
+  }
+  <p class="sub">Run {{ b.run }}: {{ b.meta.n_store_days }} store-days from {{ b.meta.dates[0] | date: 'd MMMM' }} to {{ b.meta.dates.at(-1) | date: 'd MMMM y' }},
+    on {{ b.meta.models['small'] }} and {{ b.meta.models['large'] }}, judged by {{ b.meta.models['judge'] }}.</p>
+  @if (b.meta.profile === 'offline') {
+    <p class="note" style="margin-top: 1rem">These numbers come from the simulator. They check the cost accounting and the caches, not the quality of any real model.</p>
+  }
+
+  <div class="scroll" tabindex="0" role="region" aria-label="Configurations compared">
+    <table>
+      <caption>Every configuration, on the same store-days</caption>
+      <thead>
+        <tr>
+          <th scope="col">Configuration</th>
+          <th scope="col" class="n">Issues found</th>
+          <th scope="col" class="n">Judge score, 1 to 5</th>
+          <th scope="col" class="n">Cost per brief</th>
+          <th scope="col"><span class="visually-hidden">Cost per brief, as a bar</span></th>
+          <th scope="col" class="n">Per month, {{ b.projection.stores | number }} stores</th>
+          <th scope="col" class="n">Calls per brief</th>
+          <th scope="col" class="n">Answered from cache</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of rows(); track r.name) {
+          <tr>
+            <th scope="row">{{ r.name }}
+              @if (r.name === b.recommended) { <span class="tag pick">Recommended</span> }
+              @if (r.name === b.baseline) { <span class="tag">Baseline</span> }
+              @if (b.pareto.includes(r.name)) { <span class="tag">Best trade-off</span> }
+            </th>
+            <td class="n">{{ r.c.recall | percent }} <small>{{ r.c.recall_ci[0] * 100 | number: '1.0-0' }} to {{ r.c.recall_ci[1] * 100 | number: '1.0-0' }}</small></td>
+            <td class="n">{{ r.c.judge_overall === null ? 'Not judged' : (r.c.judge_overall | number: '1.2-2') }}</td>
+            <td class="n">{{ r.c.cost_per_brief | currency: 'USD' : 'symbol' : '1.4-4' }}</td>
+            <td class="track"><span class="bar" [style.width.%]="r.share" [style.visibility]="r.c.cost_per_brief ? 'visible' : 'hidden'"></span></td>
+            <td class="n">{{ r.c.cost_month_projection | currency: 'USD' : 'symbol' : '1.0-0' }}</td>
+            <td class="n">{{ r.c.llm_calls_per_brief | number: '1.1-1' }}</td>
+            <td class="n">{{ r.c.llm_cache_hit_rate | percent }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="sub" style="margin-top: 0.75rem">Issues found is recall against the issues planted in the data; the small figures are its 95% interval.
+    "Best trade-off" marks configurations no other one beats on both cost and quality.</p>
+
+  <h2 style="margin-top: 2.5rem">Can the judge be trusted?</h2>
+  <dl class="stats">
+    @if (b.judge_calibration?.spearman_coverage_vs_recall; as s) {
+      <div><dt>Judge coverage against true recall</dt><dd>{{ s | number: '1.2-2' }}<small>Spearman correlation, 1 is perfect</small></dd></div>
+    }
+    @if (b.judge_calibration?.pairwise_position_consistency; as s) {
+      <div><dt>Same verdict when A and B swap</dt><dd>{{ s | percent }}<small>of pairwise comparisons</small></dd></div>
+    }
+    @if (b.judge_cost; as j) {
+      <div><dt>Cost of judging this run</dt><dd>{{ j.cost_usd | currency: 'USD' : 'symbol' : '1.2-2' }}</dd></div>
+    }
+  </dl>
+} @else if (bench.error(); as e) {
+  <div class="state error" role="alert">
+    <p>{{ errorText(e) }}</p>
+    <button class="btn" type="button" (click)="bench.reload()">Try again</button>
+  </div>
+}
