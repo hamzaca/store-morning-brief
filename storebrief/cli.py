@@ -123,7 +123,8 @@ def _brief(a: argparse.Namespace) -> None:
     a.profile = resolve_profile(a.profile)
     if a.profile == "openai":
         print(f"endpoint: {endpoint_label()}")
-    cfg = RunConfig(routing=a.routing, cache=not a.no_cache, critic=not a.no_critic, budget_usd=a.budget)
+    cfg = RunConfig(routing=a.routing, cache=not a.no_cache, critic=not a.no_critic, budget_usd=a.budget,
+                    shared_prefix=a.shared_prefix)
     rt = build_runtime(a.profile, cfg, cache_dir=Path(a.cache_dir), db_path=a.db)
     r = rt.pipeline.run(a.store, a.date)
     print(f"\n=== {a.store} | {a.date} | profile={a.profile} routing={a.routing} ===\n")
@@ -172,6 +173,8 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--no-cache", action="store_true")
     b.add_argument("--no-critic", action="store_true")
     b.add_argument("--budget", type=float, default=None, help="USD budget per brief")
+    b.add_argument("--shared-prefix", action="store_true",
+                   help="start every agent's prompt with the same block so the provider can cache it (longer prompts)")
     b.add_argument("--trace", action="store_true", help="print every agent step and tool call")
     b.add_argument("--db", default=str(DEFAULT_DB))
     b.add_argument("--cache-dir", default=str(RUNS_DIR / "_cli_cache"))

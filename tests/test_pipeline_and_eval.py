@@ -1,14 +1,16 @@
 import csv
 import json
 import math
+import os
 
 import pytest
 
+from storebrief.agents.prompts import RULES, system_prompt
 from storebrief.eval import stats
 from storebrief.eval.bench import calibrate, run_bench
 from storebrief.eval.judge import Judge
 from storebrief.eval.metrics import match_issues, numeric_faithfulness, score_run
-from storebrief.llm.base import LLMError, LLMResponse
+from storebrief.llm.base import LLMError, LLMResponse, estimate_tokens
 from storebrief.runtime import RunConfig, build_runtime
 
 
@@ -146,3 +148,19 @@ def test_bench_writes_a_report_and_calibrate_reads_the_labels(db_path, tmp_path)
         w.writeheader()
         w.writerows(rows)
     assert calibrate(out, out / "to_label.csv")["n"] == 2
+
+
+def test_shared_prefix_is_the_same_for_every_agent_and_gets_cached(db_path):
+    rt = build_runtime("offline", RunConfig(cache=False, shared_prefix=True), db_path=db_path)
+    prompts = [system_prompt(r, rt.tools.schema_text, shared_prefix=True) for r in RULES]
+    common = os.path.commonprefix(prompts)
+    assert common.endswith("## Your role\nYou are the ")           # everything before the role is shared
+    assert estimate_tokens(common) >= 1100                         # above the usual 1,024-token caching minimum
+    assert system_prompt("sales", rt.tools.schema_text).startswith("You are the SALES ANALYST")   # default unchanged
+    shared = rt.pipeline.run("S03", "2026-11-25").cost
+    rt.close()
+    rt = build_runtime("offline", RunConfig(cache=False), db_path=db_path)
+    compact = rt.pipeline.run("S03", "2026-11-25").cost
+    rt.close()
+    assert shared["input_tokens"] > compact["input_tokens"]         # the price: longer prompts
+    assert shared["cached_input_tokens"] > 5 * max(compact["cached_input_tokens"], 1)

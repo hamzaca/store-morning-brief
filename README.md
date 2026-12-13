@@ -37,7 +37,7 @@ pip install -e ".[dev,mcp]"
 storebrief gen-data                                    # data\retail.db
 storebrief brief --store S03 --date 2026-11-25 --trace # one brief, every agent step and tool call
 storebrief bench                                       # full matrix -> runs\<timestamp>\report.html
-pytest                                                 # 30 tests
+pytest                                                 # 31 tests
 ```
 
 (macOS/Linux: `python -m venv .venv && source .venv/bin/activate`, same commands.)
@@ -97,6 +97,7 @@ The native Ollama and Gemini adapters (profiles `local`, `gemini`, `hybrid` in `
 | **Cache-shaped prompts** | The context agent sees *bucketed* weather/events (`"<=2C"`, `"heavy rain"`), not city names, so every store with the same conditions hits the same cache entry | cache hit rate on the cold pass |
 | **Tool cache** | Deterministic tool results reused across agents and briefs (the key includes the database, so new data never returns old results) | "tools x%" under cache hits |
 | **Prefix caching** | Static system prompts first, dynamic data last. Revisions *continue* the writer's conversation so the long prefix is byte-identical | `cached_input_tokens`, billed at the cached price |
+| **Shared prefix** | Opt-in (`shared_prefix: true`, `--shared-prefix`). Providers cache a prompt prefix only above a minimum size (often about 1,000 tokens) and no agent's prompt reaches it alone. This layout starts every agent's prompt with the same block of about 1,100 tokens (protocol, tool catalogue, all formats, examples) and puts the role last | `tiered+cache+prefix` vs `tiered+cache`: input tokens, `cached_input_tokens`, cost |
 | **Token-lean tools** | Tools resolve dates themselves, pre-aggregate, return top-N and compact JSON | tokens per brief |
 | **Code where code is enough** | The fan-out is plain code, not an LLM "planner" | fewer calls per brief |
 
@@ -111,12 +112,15 @@ These numbers come from the **simulator**. They check that the cost accounting, 
 | all_large (baseline) | 94% | 4.88 | $0.0347 | $1,041 | 0% |
 | all_small | 87% | 4.82 | $0.0049 | $146 | 0% |
 | tiered | 89% | 4.84 | $0.0165 | $496 | 0% |
-| **tiered+cache** (recommended) | 89% | 4.84 | $0.0164 | $492 | 4% |
+| tiered+cache | 89% | 4.84 | $0.0164 | $492 | 5% |
 | tiered+cache (rerun) | 89% | 4.84 | $0.0000 | $0 | 100% |
+| **tiered+cache+prefix** (recommended) | 89% | 4.84 | $0.0123 | $369 | 5% |
 | cascade+cache | 87% | 4.82 | $0.0072 | $215 | 5% |
 | cascade+cache+budget | 86% | 4.82 | $0.0062 | $186 | 5% |
 
-Judging all of this cost $0.53, more than most configs cost to *run*. That is why judge verdicts are cached and the judge runs only on benchmark sets, never on every production brief.
+The shared prefix is a trade, not a free win. It doubles the input tokens of a brief (9,458 to 18,700 here) and gets 85% of them billed at the cached price. The simulator prices cached tokens 90% below fresh ones and never misses its cache, which gives the 25% saving above. Break-even is a discount of about 58%: below that, or on a server with no prefix cache (most local ones), it costs more and is slower. It also changes what every agent reads, which the simulator cannot judge. That is why it is off by default: measure it on your endpoint first.
+
+Judging all of this cost $0.52, more than most configs cost to *run*. That is why judge verdicts are cached and the judge runs only on benchmark sets, never on every production brief.
 
 ---
 
@@ -147,7 +151,7 @@ storebrief/
   tools/                retail tools, registry (validation, cache, evidence log), MCP server
   data/                 synthetic data generator with ground truth
   eval/                 metrics, judge, stats, bench runner, HTML report
-tests/                  30 tests, incl. the full pipeline over HTTP against a mock OpenAI-compatible server
+tests/                  31 tests, incl. the full pipeline over HTTP against a mock OpenAI-compatible server
 .env.example            endpoint settings template (copy to .env)
 ```
 

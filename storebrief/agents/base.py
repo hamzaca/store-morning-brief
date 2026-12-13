@@ -23,7 +23,7 @@ from ..llm.base import LLMError
 from ..llm.client import CostTracker, LLMClient, Router
 from ..llm.jsonutil import parse_json
 from ..tools.registry import ToolRegistry, compact
-from .prompts import ROLE_PROMPTS, ROLE_TOOLS
+from .prompts import ROLE_TOOLS, system_prompt
 
 MAX_CALLS_PER_STEP = 5
 
@@ -50,6 +50,7 @@ class AgentEnv:
     tracker: CostTracker
     tools: ToolRegistry
     evidence: list[Any]
+    shared_prefix: bool = False   # prompt layout, see prompts.system_prompt
 
 
 def _say(messages: list[dict[str, str]], text: str) -> None:
@@ -60,15 +61,11 @@ def _say(messages: list[dict[str, str]], text: str) -> None:
         messages.append({"role": "user", "content": text})
 
 
-def system_prompt(role: str, tools: ToolRegistry) -> str:
-    return ROLE_PROMPTS[role].replace("{tools}", tools.schema_text(ROLE_TOOLS[role]) or "(none)")
-
-
 def run_agent(env: AgentEnv, role: str, task: str, out_model: Type[BaseModel], *, max_steps: int = 4,
               meta: dict[str, Any] | None = None, escalated: bool = False,
               prior: list[dict[str, str]] | None = None) -> AgentResult:
     allowed = ROLE_TOOLS[role]
-    system = system_prompt(role, env.tools)
+    system = system_prompt(role, env.tools.schema_text, env.shared_prefix)
     messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     # Continuing an earlier conversation (e.g. a revision) keeps the old prefix
     # byte-identical, so the provider can bill it at the cached-input price.

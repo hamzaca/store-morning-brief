@@ -20,6 +20,7 @@ class RunConfig:
     critic: bool = True
     max_investigations: int = 2
     budget_usd: float | None = None
+    shared_prefix: bool = False      # same opening block in every agent's prompt, for provider prefix caching
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> "RunConfig":
@@ -47,5 +48,6 @@ def build_runtime(profile: str, cfg: RunConfig, *, cache_dir: str | Path | None 
     registry = ToolRegistry(RetailTools(db), cache=client.kv if policy.tools else None)
     router = Router(cfg.routing, prof)
     pipe = BriefPipeline(client, router, registry, db, critic=cfg.critic,
-                         max_investigations=cfg.max_investigations, budget_usd=cfg.budget_usd)
+                         max_investigations=cfg.max_investigations, budget_usd=cfg.budget_usd,
+                         shared_prefix=cfg.shared_prefix)
     return Runtime(pipe, client, registry, db)

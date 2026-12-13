@@ -116,7 +116,8 @@ def _agent_summary(r: AgentResult) -> dict[str, Any]:
 
 class BriefPipeline:
     def __init__(self, client: LLMClient, router: Router, tools: ToolRegistry, db: RetailDB, *,
-                 critic: bool = True, max_investigations: int = 2, budget_usd: float | None = None):
+                 critic: bool = True, max_investigations: int = 2, budget_usd: float | None = None,
+                 shared_prefix: bool = False):
         self.client = client
         self.router = router
         self.tools = tools
@@ -124,11 +125,12 @@ class BriefPipeline:
         self.critic = critic
         self.max_investigations = max_investigations
         self.budget_usd = budget_usd
+        self.shared_prefix = shared_prefix
 
     def run(self, store_id: str, brief_date: str) -> BriefRun:
         tracker = CostTracker(budget_usd=self.budget_usd)
         evidence: list[Any] = []
-        env = AgentEnv(self.client, self.router, tracker, self.tools, evidence)
+        env = AgentEnv(self.client, self.router, tracker, self.tools, evidence, self.shared_prefix)
         raw = self.tools.tools
         store = raw.get_store_info(store_id)
         if "error" in store:

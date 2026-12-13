@@ -30,5 +30,8 @@ configs:
   - {name: all_small,      routing: all_small, cache: false, critic: true}
   - {name: tiered,         routing: tiered,    cache: false, critic: true}
   - {name: tiered+cache,   routing: tiered,    cache: true,  critic: true}
+  # Same, but every agent's prompt starts with one shared block of about 1,100 tokens, so the provider's
+  # prefix cache can fire. Prompts get longer: it pays only where cached tokens are much cheaper than fresh ones.
+  - {name: tiered+cache+prefix, routing: tiered, cache: true, critic: true, shared_prefix: true}
   - {name: cascade+cache,  routing: cascade,   cache: true,  critic: true}
   - {name: cascade+cache+budget, routing: cascade, cache: true, critic: true, budget_usd: 0.006}
