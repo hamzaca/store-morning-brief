@@ -1,0 +1,173 @@
+@if (meta.error(); as e) {
+  <div class="state error" role="alert">
+    <p>{{ errorText(e) }}</p>
+    <button class="btn" type="button" (click)="meta.reload()">Try again</button>
+  </div>
+} @else if (metaV(); as m) {
+  <form class="picker" (submit)="$event.preventDefault()">
+    @if (m.stores.length > 1) {
+      <label>Store
+        <select name="store" [ngModel]="storeId()" (ngModelChange)="go({ store: $event })">
+          @for (s of m.stores; track s.store_id) {
+            <option [value]="s.store_id">{{ s.name }} ({{ s.store_id }})</option>
+          }
+        </select>
+      </label>
+    }
+    <label>Day
+      <input type="date" name="date" [ngModel]="day()" (ngModelChange)="go({ date: $event })" [min]="m.dates.min" [max]="m.dates.max" />
+    </label>
+  </form>
+
+  <div class="sheet">
+    <article>
+      <p class="where">{{ storeName() }}, {{ day() | date: 'EEEE d MMMM y' }}</p>
+
+      @if (brief.isLoading()) {
+        <p class="state loading" role="status">Loading the brief</p>
+      } @else if (briefV(); as b) {
+        @if (!b.published) {
+          <p class="note">Draft. The store cannot read this until it is published.
+            <a routerLink="/admin" [queryParams]="{ store: storeId(), date: day() }">Edit or publish it</a>
+          </p>
+        }
+        <h1>{{ b.brief.headline }}</h1>
+        <ol class="actions" role="list">
+          @for (a of b.brief.actions; track $index) {
+            <li>
+              <span class="jersey" aria-hidden="true">{{ $index + 1 }}</span>
+              <div>
+                <h2><span class="visually-hidden">Priority {{ $index + 1 }}: </span>{{ a.action }}</h2>
+                <p class="why">{{ a.why }}</p>
+                <dl class="tags">
+                  <div><dt>Issue</dt><dd>{{ label(a.issue_type) }}</dd></div>
+                  @if (a.sku) {
+                    <div><dt>Product</dt><dd><span class="sku">{{ a.sku }}</span></dd></div>
+                  }
+                  <div><dt>Owner</dt><dd>{{ label(a.owner) }}</dd></div>
+                </dl>
+                @if (entries(a.evidence).length) {
+                  <details>
+                    <summary>The numbers behind this</summary>
+                    <dl class="evidence">
+                      @for (e of entries(a.evidence); track e[0]) {
+                        <div><dt>{{ label(e[0]) }}</dt><dd class="num">{{ show(e[1]) }}</dd></div>
+                      }
+                    </dl>
+                  </details>
+                }
+              </div>
+            </li>
+          }
+        </ol>
+        <p class="sub byline">{{ b.published ? 'Published' : 'Last saved' }} by {{ b.updated_by }}, {{ b.updated_at | date: 'd MMMM, HH:mm' }}</p>
+      } @else if (isMissing(brief.error())) {
+        <div class="state">
+          <h1>No brief for this day yet</h1>
+          @if (isAdmin) {
+            <p>Nothing has been written for this store.
+              <a routerLink="/admin" [queryParams]="{ store: storeId(), date: day() }">Write the brief</a>
+            </p>
+          } @else {
+            <p>It appears here as soon as it is published. The store's numbers on this page are already current.</p>
+            <button class="btn quiet" type="button" (click)="brief.reload()">Check again</button>
+          }
+        </div>
+      } @else if (brief.error(); as e) {
+        <div class="state error" role="alert">
+          <p>{{ errorText(e) }}</p>
+          <button class="btn" type="button" (click)="brief.reload()">Try again</button>
+        </div>
+      }
+    </article>
+
+    <aside aria-labelledby="numbers">
+      <h2 id="numbers">This morning's numbers</h2>
+      @if (data.isLoading()) {
+        <p class="state loading" role="status">Loading the store's numbers</p>
+      } @else if (dataV(); as d) {
+        <dl class="stats">
+          <div>
+            <dt>Weather today</dt>
+            <dd>{{ d.weather.today.temp_c | number: '1.0-1' }} °C
+              <small>{{ label(d.weather.today.condition) }}, {{ d.weather.temp_change_c > 0 ? '+' : '' }}{{ d.weather.temp_change_c | number: '1.0-1' }} °C on yesterday</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Staff hours planned</dt>
+            <dd>{{ d.staffing.planned_hours | number: '1.0-0' }} of {{ d.staffing.required_hours | number: '1.0-0' }}
+              <small>{{ d.staffing.gap_hours < 0 ? (-d.staffing.gap_hours | number: '1.0-0') + ' h short' : 'Fully covered' }}</small>
+            </dd>
+          </div>
+        </dl>
+
+        <h3>Local events, today and tomorrow</h3>
+        @if (d.events.length) {
+          <ul class="plain">
+            @for (ev of d.events; track ev.name) {
+              <li>{{ ev.name }}, {{ ev.date | date: 'EEEE' }} ({{ ev.impact }} impact)</li>
+            }
+          </ul>
+        } @else {
+          <p class="sub">Nothing scheduled nearby.</p>
+        }
+
+        <div class="scroll">
+          <table>
+            <caption>Yesterday's sales furthest from forecast</caption>
+            <thead><tr><th scope="col">Product</th><th scope="col" class="n">Sold</th><th scope="col" class="n">Forecast</th><th scope="col" class="n">Ratio</th></tr></thead>
+            <tbody>
+              @for (r of d.sales_vs_forecast; track r.sku) {
+                <tr>
+                  <th scope="row">{{ r.name }} <span class="sku">{{ r.sku }}</span>@if (r.on_promo) { <span class="sub"> on promotion</span> }</th>
+                  <td class="n">{{ r.sales }}</td><td class="n">{{ r.forecast | number: '1.1-1' }}</td><td class="n">{{ r.ratio | number: '1.2-2' }}×</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scroll">
+          <table>
+            <caption>Running low</caption>
+            <thead><tr><th scope="col">Product</th><th scope="col" class="n">In stock</th><th scope="col" class="n">Days left</th><th scope="col">Can transfer</th></tr></thead>
+            <tbody>
+              @for (r of d.low_stock; track r.sku) {
+                <tr>
+                  <th scope="row">{{ r.name }} <span class="sku">{{ r.sku }}</span></th>
+                  <td class="n">{{ r.closing_stock }}</td><td class="n">{{ r.days_of_cover | number: '1.1-1' }}</td><td>{{ donor(d, r.sku) }}</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="4" class="sub">Every product has more than a day and a half of stock.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="scroll">
+          <table>
+            <caption>Promotions running</caption>
+            <thead><tr><th scope="col">Product</th><th scope="col" class="n">Discount</th><th scope="col" class="n">Uplift</th><th scope="col" class="n">Expected</th></tr></thead>
+            <tbody>
+              @for (r of d.promos; track r.sku) {
+                <tr>
+                  <th scope="row">{{ r.name }} <span class="sku">{{ r.sku }}</span></th>
+                  <td class="n">{{ r.discount_pct | number: '1.0-0' }}%</td><td class="n">{{ r.realised_uplift | number: '1.2-2' }}×</td><td class="n">{{ r.expected_uplift | number: '1.2-2' }}×</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="4" class="sub">No promotion is running.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else if (data.error(); as e) {
+        <div class="state error" role="alert">
+          <p>{{ errorText(e) }}</p>
+          <button class="btn" type="button" (click)="data.reload()">Try again</button>
+        </div>
+      }
+    </aside>
+  </div>
+} @else {
+  <p class="state loading" role="status">Loading</p>
+}

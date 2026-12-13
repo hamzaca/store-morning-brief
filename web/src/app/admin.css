@@ -1,0 +1,30 @@
+.lead { margin: 0.5rem 0 1.5rem; }
+.picker { margin-bottom: 1.5rem; }
+.tally { align-self: center; padding-top: 1.2rem; }
+.desk { display: grid; gap: 2rem; }
+@media (min-width: 62rem) {
+  .desk { grid-template-columns: 19rem minmax(0, 1fr); gap: 3rem; align-items: start; }
+  nav { position: sticky; top: 1rem; }
+}
+.stores a { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; min-height: 44px; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; color: var(--ink); text-decoration: none; }
+.stores a:hover { background: #e7eee9; }
+.stores a.on { background: var(--paper); border-left-color: var(--pitch); font-weight: 650; }
+
+.title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; }
+.generate { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1rem; margin: 1.25rem 0 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.generate label { min-width: 11rem; }
+.generate p { flex-basis: 100%; font-size: 0.9rem; }
+
+.actions { margin: 1.25rem 0 1rem; display: grid; gap: 1rem; }
+fieldset { margin: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); padding: 0.5rem 1rem 1rem; display: grid; gap: 0.8rem; min-width: 0; }
+legend { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; padding: 0 0.4rem; }
+.jersey { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 4px; background: var(--pitch); color: #fff; font: 800 1.4rem/1 var(--display); }
+li:first-child .jersey { background: var(--hivis); color: var(--pitch); }
+.trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.8rem; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.commit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.message { min-height: 1.5rem; margin-top: 0.75rem; font-weight: 600; color: var(--good); }
+.message.bad { color: var(--critical); }
+.link { font: inherit; color: var(--pitch); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.behind { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.behind > summary { font-weight: 650; color: var(--pitch); }

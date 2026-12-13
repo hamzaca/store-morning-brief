@@ -1,0 +1,149 @@
+<h1>Manage briefs</h1>
+<p class="sub lead">Pick a day, then decide what each store reads that morning. A store sees its brief only once you publish it.</p>
+
+@if (meta.error(); as e) {
+  <div class="state error" role="alert">
+    <p>{{ errorText(e) }}</p>
+    <button class="btn" type="button" (click)="meta.reload()">Try again</button>
+  </div>
+} @else if (metaV(); as m) {
+  <form class="picker" (submit)="$event.preventDefault()">
+    <label>Day
+      <input type="date" name="date" [ngModel]="day()" (ngModelChange)="goToDay($event)" [min]="m.dates.min" [max]="m.dates.max" />
+    </label>
+    <p class="sub tally" role="status">
+      @if (list.hasValue()) { {{ published() }} of {{ rows().length }} stores have a published brief for {{ day() | date: 'EEEE d MMMM' }}. }
+    </p>
+  </form>
+
+  <div class="desk">
+    <nav aria-label="Stores">
+      @if (list.error(); as e) {
+        <p class="state error" role="alert">{{ errorText(e) }}</p>
+      }
+      <ul role="list" class="stores">
+        @for (r of rows(); track r.store_id) {
+          <li>
+            <a routerLink="." [queryParams]="{ store: r.store_id }" queryParamsHandling="merge"
+               [class.on]="r.store_id === store()" [attr.aria-current]="r.store_id === store() ? 'true' : null">
+              <span>{{ r.name }} <span class="sub">{{ r.store_id }}</span></span>
+              <span [class]="'chip ' + status(r.brief)">{{ statusText(r.brief) }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <section aria-labelledby="editing">
+      @if (!store()) {
+        <div class="state">
+          <h2 id="editing">Select a store</h2>
+          <p>Its brief for the day opens here, ready to generate, edit and publish.</p>
+        </div>
+      } @else {
+        <header class="title">
+          <h2 id="editing">{{ storeName() }}</h2>
+          <span [class]="'chip ' + status(saved())">{{ statusText(saved()) }}</span>
+          @if (saved(); as s) {
+            <span class="sub">Last saved by {{ s.updated_by }}, {{ s.updated_at | date: 'd MMMM, HH:mm' }}</span>
+          }
+        </header>
+
+        <div class="generate">
+          <label>Model routing
+            <select name="routing" [(ngModel)]="routing">
+              @for (r of m.routings; track r) { <option [value]="r">{{ label(r) }}</option> }
+            </select>
+          </label>
+          <button class="btn" [class.quiet]="!!draft()" type="button" (click)="generate()" [disabled]="!!busy()">
+            {{ saved() ? 'Generate again' : 'Generate with the agents' }}
+          </button>
+          <p class="sub">
+            @if (saved()) { Generating again replaces the text below and returns the brief to draft. }
+            {{ m.endpoint ? 'Models are served by ' + m.endpoint + '.' : 'No model endpoint is configured, so the built-in simulator writes the brief.' }}
+          </p>
+        </div>
+
+        @if (busy() === 'generate') {
+          <p class="state loading" role="status">The agents are checking sales, stock, staffing and local context. With a live model this can take a minute.</p>
+        } @else if (draft(); as d) {
+          <form (ngSubmit)="save(true)">
+            <label>Headline
+              <input name="headline" [ngModel]="d.headline" (ngModelChange)="setHeadline($event)" [ngModelOptions]="alone" maxlength="200" required />
+            </label>
+
+            <ol role="list" class="actions">
+              @for (a of d.actions; track $index; let i = $index, last = $last) {
+                <li>
+                  <fieldset>
+                    <legend><span class="jersey" aria-hidden="true">{{ i + 1 }}</span> Priority {{ i + 1 }}</legend>
+                    <label>What to do
+                      <textarea rows="2" [ngModel]="a.action" (ngModelChange)="patch(i, { action: $event })" [ngModelOptions]="alone" required></textarea>
+                    </label>
+                    <label>Why, with the key numbers
+                      <textarea rows="2" [ngModel]="a.why" (ngModelChange)="patch(i, { why: $event })" [ngModelOptions]="alone" required></textarea>
+                    </label>
+                    <div class="trio">
+                      <label>Issue
+                        <select [ngModel]="a.issue_type" (ngModelChange)="patch(i, { issue_type: $event })" [ngModelOptions]="alone">
+                          @for (t of m.issue_types; track t) { <option [value]="t">{{ label(t) }}</option> }
+                        </select>
+                      </label>
+                      <label>Product code, if any
+                        <input [ngModel]="a.sku ?? ''" (ngModelChange)="patch(i, { sku: $event.trim() || null })" [ngModelOptions]="alone" maxlength="20" />
+                      </label>
+                      <label>Owner
+                        <select [ngModel]="a.owner" (ngModelChange)="patch(i, { owner: $event })" [ngModelOptions]="alone">
+                          @if (!owners.includes(a.owner)) { <option [value]="a.owner">{{ label(a.owner) }}</option> }
+                          @for (o of owners; track o) { <option [value]="o">{{ label(o) }}</option> }
+                        </select>
+                      </label>
+                    </div>
+                    <div class="tools">
+                      <button class="btn quiet small" type="button" (click)="move(i, -1)" [disabled]="i === 0">Move up</button>
+                      <button class="btn quiet small" type="button" (click)="move(i, 1)" [disabled]="last">Move down</button>
+                      <button class="btn quiet small" type="button" (click)="remove(i)" [disabled]="d.actions.length === 1">Remove</button>
+                    </div>
+                  </fieldset>
+                </li>
+              }
+            </ol>
+            <button class="btn quiet" type="button" (click)="add()" [disabled]="d.actions.length >= max">Add an action</button>
+            @if (d.actions.length >= max) { <span class="sub"> A brief holds {{ max }} actions at most.</span> }
+
+            <div class="commit">
+              <button class="btn" type="submit" [disabled]="!valid() || !!busy()">Publish</button>
+              <button class="btn quiet" type="button" (click)="save(false)" [disabled]="!valid() || !!busy()">
+                {{ saved()?.published ? 'Unpublish' : 'Save draft' }}
+              </button>
+              @if (!valid()) { <span class="sub">Fill in the headline, and what to do and why for each action.</span> }
+            </div>
+          </form>
+        } @else if (current.isLoading()) {
+          <p class="state loading" role="status">Loading the brief</p>
+        } @else if (isMissing(current.error())) {
+          <div class="state">
+            <p>Nothing is written for this store and day. Generate a draft above, or
+              <button class="link" type="button" (click)="startBlank()">write the brief by hand</button>.</p>
+          </div>
+        } @else if (current.error(); as e) {
+          <div class="state error" role="alert">
+            <p>{{ errorText(e) }}</p>
+            <button class="btn" type="button" (click)="current.reload()">Try again</button>
+          </div>
+        }
+
+        <p class="message" [class.bad]="message()?.bad" role="status">{{ message()?.text }}</p>
+
+        @if (saved()?.run; as run) {
+          <details class="behind">
+            <summary>How the agents wrote the draft</summary>
+            <app-run-panel [run]="run" />
+          </details>
+        }
+      }
+    </section>
+  </div>
+} @else {
+  <p class="state loading" role="status">Loading</p>
+}

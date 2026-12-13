@@ -1,0 +1,28 @@
+.sheet { display: grid; gap: 3rem; }
+@media (min-width: 62rem) {
+  .sheet { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }
+  aside { border-left: 1px solid var(--line); padding-left: 2rem; }
+}
+.where { font-weight: 600; color: var(--ink-2); margin-bottom: 0.5rem; }
+
+/* The one loud element: priorities worn like shirt numbers. Number 1 gets the yellow. */
+.actions { margin-top: 1.75rem; }
+.actions li { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 1.25rem; padding: 1.35rem 0; border-top: 1px solid var(--line); }
+.jersey { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 6px; background: var(--pitch); color: #fff; font: 800 2.75rem/1 var(--display); }
+.actions li:first-child .jersey { background: var(--hivis); color: var(--pitch); }
+.actions h2 { font: 700 1.25rem/1.3 var(--body); color: var(--ink); }
+.why { margin-top: 0.35rem; max-width: 62ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 0.7rem; font-size: 0.9rem; }
+.tags div { display: flex; gap: 0.4rem; }
+.tags dt { color: var(--ink-2); }
+.tags dd { font-weight: 650; }
+details { margin-top: 0.5rem; font-size: 0.9rem; }
+summary { color: var(--pitch); font-weight: 600; }
+.evidence { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0.4rem 1.5rem; padding: 0.4rem 0 0.2rem; }
+.evidence dt { color: var(--ink-2); font-size: 0.8rem; }
+.byline { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.plain { padding-left: 1.1rem; }
+@media (max-width: 30rem) {
+  .actions li { grid-template-columns: 2.75rem minmax(0, 1fr); gap: 0.9rem; }
+  .jersey { width: 2.75rem; height: 2.75rem; font-size: 2rem; }
+}

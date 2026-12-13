@@ -6,6 +6,8 @@
   storebrief bench [--config config/bench.yaml] [--profile gemini] [--limit 12] [--only tiered]
   storebrief calibrate --run runs/<id> --labels runs/<id>/to_label.csv
   storebrief mcp                              serve the retail tools over MCP (stdio)
+  storebrief add-user NAME --role admin|manager [--store S03]   web sign-in (asks for the password)
+  storebrief serve [--port 8000]              HTTP API (FastAPI) + the web front end (web/), on localhost
 """
 from __future__ import annotations
 
@@ -200,6 +202,19 @@ def main(argv: list[str] | None = None) -> None:
     m = sub.add_parser("mcp", help="serve the retail tools over MCP (stdio)")
     m.add_argument("--db", default=str(DEFAULT_DB))
 
+    w = sub.add_parser("serve", help="HTTP API and web front end on localhost")
+    w.add_argument("--port", type=int, default=8000)
+    w.add_argument("--profile", default="auto", help="auto = 'openai' if an endpoint is configured, else 'offline'")
+    w.add_argument("--db", default=str(DEFAULT_DB))
+    add_llm_args(w)
+
+    u = sub.add_parser("add-user", help="create a web user, or reset their password, role and store")
+    u.add_argument("username")
+    u.add_argument("--role", required=True, choices=["admin", "manager"])
+    u.add_argument("--store", default=None, help="the manager's store, e.g. S03")
+    u.add_argument("--password", default=None, help="asked for when omitted (CLI arguments end up in shell history)")
+    u.add_argument("--db", default=str(DEFAULT_DB))
+
     for stream in (sys.stdout, sys.stderr):      # Windows consoles default to cp1252
         try:
             stream.reconfigure(errors="replace")
@@ -225,6 +240,24 @@ def main(argv: list[str] | None = None) -> None:
     elif a.cmd == "mcp":
         from .tools.mcp_server import main as serve
         serve(a.db)
+    elif a.cmd == "serve":
+        from .config import resolve_profile
+        try:
+            from .server import serve
+        except ImportError as e:
+            raise SystemExit(f'{e}. The web server needs: pip install -e ".[web]"')
+        serve(a.db, resolve_profile(a.profile), a.port)
+    elif a.cmd == "add-user":
+        import getpass
+        from .appdb import APP_DB, AppDB
+        from .tools.retail import RetailDB
+        if a.store and a.store not in {s["store_id"] for s in RetailDB(a.db).stores()}:
+            raise SystemExit(f"unknown store {a.store}")
+        try:
+            AppDB(APP_DB).add_user(a.username, a.password or getpass.getpass("Password: "), a.role, a.store)
+        except ValueError as e:
+            raise SystemExit(str(e))
+        print(f"user {a.username} ({a.role}{', ' + a.store if a.store else ''}) saved")
 
 
 if __name__ == "__main__":
