@@ -7,3 +7,5 @@ runs/*
 !runs/offline-demo/
 runs/offline-demo/cache/
 .env
+.gemini/
+.impeccable/
