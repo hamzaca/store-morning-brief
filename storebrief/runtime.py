@@ -17,7 +17,6 @@ class RunConfig:
     name: str = "default"
     routing: str = "tiered"
     cache: bool = True
-    semantic_cache: bool = False
     critic: bool = True
     max_investigations: int = 2
     budget_usd: float | None = None
@@ -42,8 +41,7 @@ def build_runtime(profile: str, cfg: RunConfig, *, cache_dir: str | Path | None 
                   db_path: str | Path = DEFAULT_DB, settings: Settings | None = None) -> Runtime:
     settings = settings or load_settings()
     prof = settings.profile(profile)
-    policy = CachePolicy(llm=cfg.cache, tools=cfg.cache,
-                         semantic_roles=("context",) if (cfg.cache and cfg.semantic_cache) else ())
+    policy = CachePolicy(llm=cfg.cache, tools=cfg.cache)
     client = LLMClient(settings, prof, cache_dir=cache_dir if cfg.cache else None, policy=policy)
     db = RetailDB(db_path)
     registry = ToolRegistry(RetailTools(db), cache=client.kv if policy.tools else None)

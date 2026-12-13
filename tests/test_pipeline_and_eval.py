@@ -1,8 +1,14 @@
+import csv
+import json
 import math
 
+import pytest
+
 from storebrief.eval import stats
+from storebrief.eval.bench import calibrate, run_bench
 from storebrief.eval.judge import Judge
 from storebrief.eval.metrics import match_issues, numeric_faithfulness, score_run
+from storebrief.llm.base import LLMError, LLMResponse
 from storebrief.runtime import RunConfig, build_runtime
 
 
@@ -64,3 +70,79 @@ def test_pairwise_swap_neutralises_position_bias():
     j = Judge(_FakeClient(), "x")
     out = j.pairwise({}, {"headline": "a", "actions": []}, {"headline": "b", "actions": []})
     assert out["winner"] == "tie" and out["consistent"] is False and out["orders"] == ["A", "A"]
+
+
+def _staffing_replies(rt, reply):
+    """Make the simulated staffing agent answer with `reply(req)` (None = the normal answer)."""
+    prov = rt.client.provider(rt.client.settings.model("sim-small"))
+    orig = prov.complete
+    prov.complete = lambda req: (reply(req) if req.meta.get("role") == "staffing" else None) or orig(req)
+
+
+def _staffing(run):
+    return next(a for a in run.agents if a["role"] == "staffing")
+
+
+def test_a_failed_model_call_costs_one_agent_not_the_brief(db_path):
+    rt = build_runtime("offline", RunConfig(cache=False), db_path=db_path)
+
+    def fail(req):
+        raise LLMError("HTTP 429 from mock")
+    _staffing_replies(rt, fail)
+    run = rt.pipeline.run("S03", "2026-11-25")
+    assert run.brief is not None and run.cost["cost_usd"] > 0       # the other agents' cost is still counted
+    assert not _staffing(run)["ok"] and "429" in _staffing(run)["error"]
+    rt.close()
+
+
+@pytest.mark.parametrize("calls", [
+    {"name": "get_staffing", "args": {"store_id": "S03", "brief_date": "2026-11-25"}},   # one call, no list
+    [{"name": "get_staffing", "args": "S03"}],                                            # args not an object
+])
+def test_odd_tool_call_shapes_do_not_crash_the_agent(db_path, calls):
+    rt = build_runtime("offline", RunConfig(cache=False), db_path=db_path)
+
+    def odd(req):
+        if not any(m["content"].startswith("TOOL_RESULTS:") for m in req.messages):
+            return LLMResponse(json.dumps({"thought": "x", "tool_calls": calls}), 10, 10)
+    _staffing_replies(rt, odd)
+    run = rt.pipeline.run("S03", "2026-11-25")
+    assert run.brief is not None and _staffing(run)["ok"]
+    rt.close()
+
+
+def test_a_date_outside_the_data_is_a_clear_error(db_path):
+    rt = build_runtime("offline", RunConfig(cache=False), db_path=db_path)
+    with pytest.raises(ValueError, match="2026-12-05"):
+        rt.pipeline.run("S03", "2026-12-05")
+    rt.close()
+
+
+def test_a_failed_judge_call_means_not_judged():
+    class Down:
+        def chat(self, msgs, **kw):
+            raise LLMError("HTTP 429 from mock")
+    j = Judge(Down(), "x")
+    brief = {"headline": "a", "actions": []}
+    assert j.rubric({}, {"headline": "a", "actions": [1]}) is None
+    assert j.pairwise({}, brief | {"actions": [1]}, brief | {"actions": [2]}) == {"winner": "tie", "consistent": False,
+                                                                                 "orders": [None, None]}
+
+
+def test_bench_writes_a_report_and_calibrate_reads_the_labels(db_path, tmp_path):
+    out = run_bench("config/bench.yaml", profile="offline", db_path=db_path, out_dir=tmp_path, limit=2,
+                    only=["tiered+cache"], log=lambda *_: None)
+    summary = json.loads((out / "summary.json").read_text())
+    assert "<html" in (out / "report.html").read_text(encoding="utf-8")
+    assert set(summary["configs"]) == {"all_large", "tiered+cache", "tiered+cache (rerun)"}
+    assert summary["judge_calibration"]["n"] == 4                    # 2 configs x 2 store-days, reruns not counted
+    with open(out / "to_label.csv", newline="", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 4 and not any("(rerun)" in r["config"] for r in rows)
+    for r, grade in zip(rows, ["5", "4", "4.5", "0"]):               # the last two are not usable grades
+        r["human_overall_1to5"] = grade
+    with open(out / "to_label.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    assert calibrate(out, out / "to_label.csv")["n"] == 2

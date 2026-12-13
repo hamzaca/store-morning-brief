@@ -56,8 +56,6 @@ class H(BaseHTTPRequestHandler):
             for bad in ("max_tokens", "temperature", "response_format"):
                 if bad in body:
                     return self._send(400, {"error": {"message": f"Unsupported parameter: '{bad}'"}})
-        if self.path.endswith("/embeddings"):
-            return self._send(200, {"data": [{"index": 0, "embedding": [0.1, 0.2, 0.3]}]})
         text = json.dumps(reply_for(body["messages"]))
         self._send(200, {"choices": [{"message": {"content": text}}],
                          "usage": {"prompt_tokens": 1000, "completion_tokens": 100,
@@ -113,9 +111,9 @@ def test_adapter_learns_server_quirks(endpoint):
 
 def test_cli_check_with_url_and_key(endpoint, capsys):
     main(["check", "--base-url", endpoint, "--api-key", KEY, "--small-model", "mock-small",
-          "--embed-model", "emb", "--price-small", "0.15/0.60"])
+          "--price-small", "0.15/0.60"])
     out = capsys.readouterr().out
-    assert "profile: openai" in out and "/models: 2 available" in out and "OK" in out and "embed" in out
+    assert "profile: openai" in out and "/models: 2 available" in out and "OK" in out
     assert "all good" in out and KEY not in out                           # the key is never printed
 
 

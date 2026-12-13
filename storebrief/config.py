@@ -79,7 +79,6 @@ class Profile:
     small: str
     large: str
     judge: str
-    embed: str = "hash"
 
 
 @dataclass
@@ -130,4 +129,4 @@ def endpoint_label() -> str:
 
 
 def load_yaml(path: str | Path) -> dict[str, Any]:
-    return yaml.safe_load(Path(path).read_text())
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8"))

@@ -12,7 +12,7 @@ today's (D) staffing, weather and local events.
 Issue types
   stockout            SKU sold out yesterday (sales << forecast, closing stock 0); a nearby store has surplus
   demand_spike        SKU sold ~3x forecast yesterday, < 1.5 days of cover left; a nearby store has surplus
-  promo_underperform  SKU on promotion, realised uplift ~1.0 vs expected 1.6
+  promo_underperform  SKU on promotion, realised uplift < 1.2 (injected: ~1.0 vs expected 1.6)
   staff_shortage      today's planned hours 25-40% below required
   weather_shift       today's weather in the city: cold snap (<= 1 C) or heavy rain (>= 15 mm)
   local_event         high-impact event in the city today or tomorrow
@@ -256,7 +256,7 @@ def generate(db_path: str | Path, seed: int = 7) -> dict:
                     issues.append((sid, D, "promo_underperform", sku, 2,
                                    {"forecast": row["forecast"], "sales": row["sales"], "expected_uplift": 1.6}))
 
-    # healthy promos (should NOT be flagged)
+    # healthy promos (should NOT be flagged; the few that still land under 1.2 are labelled below)
     for sid, _, _, _ in STORES:
         for _ in range(2):
             sku = str(rng.choice([p[0] for p in PRODUCTS if p[0] not in used[sid]]))
@@ -267,6 +267,18 @@ def generate(db_path: str | Path, seed: int = 7) -> dict:
                 r = daily[(sid, sku, d)]
                 r["forecast"] = round(r["forecast"] * 1.4, 1)
                 r["sales"] = int(round(r["forecast"] * float(rng.uniform(0.95, 1.1))))
+
+    # ---- any other promo day under the 1.2 rule (integer sales on low-volume SKUs, noise) ----
+    # The label must match what get_active_promos shows, or a correct agent is scored as wrong.
+    labelled = {(s, d, k) for s, d, t, k, _, _ in issues if t == "promo_underperform"}
+    for sid, sku, start, end, _, expected in promos:
+        for D in window:
+            Y = D - timedelta(days=1)
+            row = daily[(sid, sku, Y)]
+            if start <= Y.isoformat() <= end and (sid, D, sku) not in labelled \
+                    and round(row["sales"] / (row["forecast"] / expected), 2) < 1.2:
+                issues.append((sid, D, "promo_underperform", sku, 2,
+                               {"forecast": row["forecast"], "sales": row["sales"], "expected_uplift": expected}))
 
     # ---- city-level ground truth (weather, events) ----
     for sid, _, city, _ in STORES:

@@ -3,6 +3,7 @@ import sqlite3
 from datetime import date, timedelta
 
 from storebrief.cache.store import KVCache
+from storebrief.data.generate import generate
 from storebrief.tools.registry import ToolRegistry
 from storebrief.tools.retail import RetailDB, RetailTools
 
@@ -40,3 +41,31 @@ def test_registry_validates_args_and_caches(db_path, tmp_path):
     b = reg.call("get_staffing", {"store_id": "S01", "brief_date": "2026-11-25"}, allowed, ev)
     assert a == b and reg.cache_hits == 1 and len(ev) == 2
     json.dumps(a)
+
+
+def test_every_promo_under_the_rule_is_in_the_ground_truth(db_path):
+    """The answer key must match what the tool shows, or a correct agent is scored as wrong."""
+    db = RetailDB(db_path)
+    t = RetailTools(db)
+    for store in db.stores():
+        for day in range(17, 31):
+            d = f"2026-11-{day}"
+            shown = {p["sku"] for p in t.get_active_promos(store["store_id"], d)["promos"] if p["realised_uplift"] < 1.2}
+            labelled = {i["sku"] for i in db.issues(store["store_id"], d) if i["type"] == "promo_underperform"}
+            assert shown == labelled, (store["store_id"], d)
+
+
+def test_tool_cache_is_not_shared_between_databases(db_path, tmp_path):
+    other = tmp_path / "other.db"
+    generate(other, seed=8)
+    kv = KVCache(tmp_path / "kv.sqlite")
+    args = {"store_id": "S03", "brief_date": "2026-11-25"}
+    a = ToolRegistry(RetailTools(RetailDB(db_path)), cache=kv).call("get_stock", args, ["get_stock"])
+    reg = ToolRegistry(RetailTools(RetailDB(other)), cache=kv)
+    b = reg.call("get_stock", args, ["get_stock"])
+    assert reg.cache_hits == 0 and a != b
+
+
+def test_registry_survives_args_that_are_not_an_object(db_path):
+    reg = ToolRegistry(RetailTools(RetailDB(db_path)))
+    assert "missing arguments" in reg.call("get_staffing", "S01", ["get_staffing"])["error"]

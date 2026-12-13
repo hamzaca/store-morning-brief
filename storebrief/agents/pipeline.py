@@ -135,6 +135,8 @@ class BriefPipeline:
             raise ValueError(store["error"])
         city = store["city"]
         weather = raw.get_weather(city, brief_date)
+        if "error" in weather:
+            raise ValueError(f"{weather['error']} on {brief_date}: is the date inside the data?")
         events = raw.get_local_events(city, brief_date, 1)
         evidence += [store, weather, events]
         base_task = {"store_id": store_id, "store_name": store["name"], "city": city, "brief_date": brief_date}

@@ -50,6 +50,7 @@ def run_bench(bench_path: str | Path, *, profile: str | None = None, db_path: st
 
     # ------------------------------------------------------------ 1. run configs
     runs: dict[str, list[dict[str, Any]]] = {}
+    tool_stats: dict[str, dict[str, int]] = {}
     ledger_rows: list[dict[str, Any]] = []
     for c in configs:
         rt = build_runtime(profile, c, cache_dir=run_dir / "cache" / _safe(c.name), db_path=db_path, settings=settings)
@@ -75,9 +76,8 @@ def run_bench(bench_path: str | Path, *, profile: str | None = None, db_path: st
             t0 = time.perf_counter()
             with ThreadPoolExecutor(max_workers=workers) as pool:
                 results = list(pool.map(one, pairs))
-            _finish(label, results, db, runs, ledger_rows, rt, run_dir, log, t0)
+            _finish(label, results, db, runs, tool_stats, ledger_rows, rt, log, t0)
         rt.close()
-
 
     # ------------------------------------------------------------- 2. judge
     judge_cfg = cfg.get("judge", {})
@@ -105,7 +105,7 @@ def run_bench(bench_path: str | Path, *, profile: str | None = None, db_path: st
     jclient.close()
 
     # ------------------------------------------------------------- 3. summarize
-    summary = summarize(runs, pairwise, baseline, cfg, judge_cost, run_dir)
+    summary = summarize(runs, pairwise, baseline, cfg, judge_cost, tool_stats)
     summary["meta"] = {"profile": profile, "models": models, "endpoint": endpoint_label() if profile == "openai" else None,
                        "bench_file": str(bench_path),
                        "n_store_days": len(pairs), "dates": cfg["eval_set"]["dates"],
@@ -127,7 +127,7 @@ def run_bench(bench_path: str | Path, *, profile: str | None = None, db_path: st
     return run_dir
 
 
-def _finish(label, results, db, runs, ledger_rows, rt, run_dir, log, t0) -> None:
+def _finish(label, results, db, runs, tool_stats, ledger_rows, rt, log, t0) -> None:
     calls0, hits0 = getattr(rt, "_tc", (0, 0))
     for r in results:
         issues = db.issues(r["store_id"], r["brief_date"])
@@ -135,10 +135,9 @@ def _finish(label, results, db, runs, ledger_rows, rt, run_dir, log, t0) -> None
         r["ground_truth"] = [{k: i[k] for k in ("type", "sku", "severity")} for i in issues]
         for row in r.pop("_ledger"):
             ledger_rows.append({"config": label, "store_id": r["store_id"], "brief_date": r["brief_date"], **row})
-    tool_stats = {"tool_calls": rt.tools.calls - calls0, "tool_cache_hits": rt.tools.cache_hits - hits0}
+    tool_stats[label] = {"tool_calls": rt.tools.calls - calls0, "tool_cache_hits": rt.tools.cache_hits - hits0}
     rt._tc = (rt.tools.calls, rt.tools.cache_hits)
     runs[label] = results
-    (run_dir / f"tools_{_safe(label)}.json").write_text(json.dumps(tool_stats))
     cost = sum(r["cost"]["cost_usd"] for r in results)
     rec = stats.mean([r["metrics"]["recall"] for r in results])
     log(f"  {label:<30} recall {rec:.2f}  cost ${cost:.4f}  ({time.perf_counter() - t0:.1f}s)")
@@ -148,7 +147,7 @@ def _safe(name: str) -> str:
     return "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in name)
 
 
-def summarize(runs, pairwise, baseline, cfg, judge_cost, run_dir) -> dict[str, Any]:
+def summarize(runs, pairwise, baseline, cfg, judge_cost, tool_stats) -> dict[str, Any]:
     proj = cfg.get("projection", {"stores": 1000, "days_per_month": 30})
     per_month = proj["stores"] * proj["days_per_month"]
     out: dict[str, Any] = {"configs": {}, "baseline": baseline, "judge_cost": judge_cost, "projection": proj}
@@ -166,7 +165,7 @@ def summarize(runs, pairwise, baseline, cfg, judge_cost, run_dir) -> dict[str, A
         for r in rs:
             for k, v in r["cost"].get("cost_by_role", {}).items():
                 by_role[k] = by_role.get(k, 0) + v
-        tools = json.loads((run_dir / f"tools_{_safe(name)}.json").read_text())
+        tools = tool_stats[name]
         s = {
             "n": len(rs),
             "valid_rate": stats.mean(m("valid")),
@@ -217,7 +216,9 @@ def summarize(runs, pairwise, baseline, cfg, judge_cost, run_dir) -> dict[str, A
     out["pareto"] = stats.pareto_front(pts)
     # judge calibration against ground truth
     jc, gt, jf, nf = [], [], [], []
-    for rs in runs.values():
+    for name, rs in runs.items():
+        if name.endswith("(rerun)"):   # same briefs replayed from cache: counting them twice pads the numbers
+            continue
         for r in rs:
             if r.get("judge"):
                 jc.append(r["judge"]["coverage"]); gt.append(r["metrics"]["recall"])
@@ -239,6 +240,8 @@ def _write_label_sheet(runs, path: Path) -> None:
         w = csv.writer(f)
         w.writerow(["config", "store_id", "brief_date", "brief", "human_overall_1to5"])
         for name, rs in runs.items():
+            if name.endswith("(rerun)"):   # same briefs again: nobody should grade them twice
+                continue
             for r in rs:
                 w.writerow([name, r["store_id"], r["brief_date"], brief_to_text(r["brief"]), ""])
 
@@ -255,7 +258,7 @@ def calibrate(run_dir: str | Path, labels_csv: str | Path) -> dict[str, Any]:
         for row in csv.DictReader(f):
             v = (row.get("human_overall_1to5") or "").strip()
             k = (row["config"], row["store_id"], row["brief_date"])
-            if v and k in judged:
+            if v in ("1", "2", "3", "4", "5") and k in judged:   # anything else would crash or corrupt kappa
                 h.append(int(v)); j.append(judged[k])
     return {"n": len(h), "spearman": stats.spearman(j, h),
             "weighted_kappa": stats.weighted_kappa([round(x) for x in j], h),

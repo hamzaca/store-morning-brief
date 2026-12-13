@@ -17,9 +17,9 @@ It talks to **any OpenAI-compatible endpoint**: you pass a base URL and an API k
 |---|---|---|
 | 7 agents | Specialists call tools in a JSON loop; the investigator digs into one finding; writer and critic do a reflection round | `storebrief/agents/` |
 | 9 tools | Read-only retail tools (sales vs forecast, stock, neighbour stock, promos, staffing, weather, events), also served over **MCP** | `storebrief/tools/` |
-| Synthetic data | 12 stores, 40 SKUs, 91 days, with **366 injected ground-truth issues** | `storebrief/data/generate.py` |
+| Synthetic data | 12 stores, 40 SKUs, 91 days, with **386 ground-truth issues** | `storebrief/data/generate.py` |
 | LLM access | **Any OpenAI-compatible URL + key** (main path), plus native Ollama / Gemini adapters and an offline simulator. Plain HTTP, no SDKs | `storebrief/llm/providers.py` |
-| Caching | Exact LLM cache, tool cache, semantic cache with a numeric guard, prefix-cache-friendly prompts | `storebrief/cache/`, `llm/client.py` |
+| Caching | Exact LLM cache, tool cache, prefix-cache-friendly prompts | `storebrief/cache/`, `llm/client.py` |
 | Cost control | Tiered routing, cascade (escalate on failure), per-brief budget guard, token-lean tools | `llm/client.py`, `agents/` |
 | Benchmark | Config matrix x store-days, paired statistics, Pareto front, HTML report | `storebrief/eval/` |
 | LLM-as-judge | Rubric (5 anchored dimensions) + pairwise with order swap, calibrated against ground truth and human labels | `storebrief/eval/judge.py` |
@@ -37,7 +37,7 @@ pip install -e ".[dev,mcp]"
 storebrief gen-data                                    # data\retail.db
 storebrief brief --store S03 --date 2026-11-25 --trace # one brief, every agent step and tool call
 storebrief bench                                       # full matrix -> runs\<timestamp>\report.html
-pytest                                                 # 21 tests
+pytest                                                 # 30 tests
 ```
 
 (macOS/Linux: `python -m venv .venv && source .venv/bin/activate`, same commands.)
@@ -66,7 +66,6 @@ storebrief bench --base-url https://your-endpoint/v1 --api-key $env:MY_KEY --sma
 | API key | `LLM_API_KEY` | `--api-key` | optional for local servers, never printed or written to reports |
 | Models | `LLM_SMALL_MODEL`, `LLM_LARGE_MODEL`, `LLM_JUDGE_MODEL` | `--small-model` ... | large and judge default to the small one |
 | Prices (USD / 1M tokens) | `LLM_<TIER>_PRICE_IN/OUT/CACHED` | `--price-small IN/OUT[/CACHED]` | 0 if unset, so local runs show $0 |
-| Embeddings | `LLM_EMBED=openai:<model>` | `--embed-model` | for the semantic cache, same endpoint |
 | Auth header | `LLM_AUTH_HEADER` | `--auth-header` | `bearer` (default) or `api-key` (Azure) |
 | JSON mode | `LLM_JSON_MODE` | `--json-mode` | `auto` (default), `on`, `off` |
 
@@ -77,7 +76,7 @@ As soon as `LLM_BASE_URL` is set, the `auto` profile switches from the simulator
 - `max_tokens` refused (reasoning models) → `max_completion_tokens`
 - `temperature` refused → server default
 
-`storebrief check` shows any of these adaptations, the token counts, and the cost of one call. Cached prompt tokens reported by the server (`prompt_tokens_details.cached_tokens`) are billed at the cached price.
+`storebrief check` shows any of these adaptations, the token counts, and the cost of one call. A reply cut off at the token limit is reported as such (`reply cut off at max_output_tokens`), not as bad JSON. Cached prompt tokens reported by the server (`prompt_tokens_details.cached_tokens`) are billed at the cached price.
 
 Examples of base URLs are in `.env.example`: Ollama `http://localhost:11434/v1`, LM Studio `http://localhost:1234/v1`, OpenRouter, Mistral, Azure (`LLM_AUTH_HEADER=api-key`), Gemini's OpenAI endpoint.
 
@@ -96,8 +95,7 @@ The native Ollama and Gemini adapters (profiles `local`, `gemini`, `hybrid` in `
 | **Budget guard** | Per-brief $ budget: at 80% large calls drop to small, at 50% investigations are capped, at 90% the critic is skipped | `+budget` row: budget events |
 | **Exact cache** | SQLite, keyed on (model, messages, params), TTL 24h | `(rerun)` rows: an intraday refresh with unchanged inputs costs ~$0 |
 | **Cache-shaped prompts** | The context agent sees *bucketed* weather/events (`"<=2C"`, `"heavy rain"`), not city names, so every store with the same conditions hits the same cache entry | cache hit rate on the cold pass |
-| **Tool cache** | Deterministic tool results reused across agents and briefs | "tools x%" under cache hits |
-| **Semantic cache** | Embedding match for re-phrased prompts, **with a numeric guard** (no reuse if the numbers differ) | opt-in: `--semantic-cache` |
+| **Tool cache** | Deterministic tool results reused across agents and briefs (the key includes the database, so new data never returns old results) | "tools x%" under cache hits |
 | **Prefix caching** | Static system prompts first, dynamic data last. Revisions *continue* the writer's conversation so the long prefix is byte-identical | `cached_input_tokens`, billed at the cached price |
 | **Token-lean tools** | Tools resolve dates themselves, pre-aggregate, return top-N and compact JSON | tokens per brief |
 | **Code where code is enough** | The fan-out is plain code, not an LLM "planner" | fewer calls per brief |
@@ -116,7 +114,7 @@ These numbers come from the **simulator**. They check that the cost accounting, 
 | **tiered+cache** (recommended) | 89% | 4.84 | $0.0164 | $492 | 4% |
 | tiered+cache (rerun) | 89% | 4.84 | $0.0000 | $0 | 100% |
 | cascade+cache | 87% | 4.82 | $0.0072 | $215 | 5% |
-| cascade+cache+budget | 87% | 4.82 | $0.0062 | $186 | 5% |
+| cascade+cache+budget | 86% | 4.82 | $0.0062 | $186 | 5% |
 
 Judging all of this cost $0.53, more than most configs cost to *run*. That is why judge verdicts are cached and the judge runs only on benchmark sets, never on every production brief.
 
@@ -124,7 +122,7 @@ Judging all of this cost $0.53, more than most configs cost to *run*. That is wh
 
 ## Evaluation methodology
 
-1. **Ground truth first.** The generator injects issues on purpose (stock-outs, demand spikes, failing promos, understaffing, cold snaps or heavy rain, high-impact events). It also adds decoys that must *not* be reported: healthy promotions and low-impact events. Recall, precision and "top priority in the first two actions" are computed against this ground truth, with no LLM involved.
+1. **Ground truth first.** The generator injects issues on purpose (stock-outs, demand spikes, failing promos, understaffing, cold snaps or heavy rain, high-impact events). It also adds decoys that must *not* be reported: healthy promotions and low-impact events. Promotion labels are taken from the final numbers, so every promotion day under the 1.2 rule is in the ground truth and nothing else is. Recall, precision and "top priority in the first two actions" are computed against this ground truth, with no LLM involved.
 2. **Numeric faithfulness.** Every quantity in the brief must exist in what the tools returned (simple differences and transfer quantities within capacity are accepted). This catches invented numbers cheaply.
 3. **LLM-as-judge, rubric.** Five dimensions with written 1/3/5 anchors: faithfulness, coverage, actionability, prioritization, concision. The judge reads the **facts fetched by code**, not the agents' own findings, so it can catch what the agents missed. It writes a rationale before the scores. Temperature is 0 and verdicts are cached.
 4. **LLM-as-judge, pairwise.** Each config is compared with the baseline on the same store-day, **twice, with A and B swapped**. A win only counts if both orders agree; otherwise the pair is a tie, and the **position-consistency rate** is reported. A judge that flips with the order is measuring position, not quality.
@@ -145,11 +143,11 @@ config/bench.yaml       benchmark matrix
 storebrief/
   agents/               prompts, JSON tool loop, schemas, pipeline (orchestration)
   llm/                  providers (HTTP), simulator, client (router, caches, cost ledger)
-  cache/                SQLite KV cache, semantic cache, embedders
+  cache/                SQLite KV cache (LLM responses, tool results)
   tools/                retail tools, registry (validation, cache, evidence log), MCP server
   data/                 synthetic data generator with ground truth
   eval/                 metrics, judge, stats, bench runner, HTML report
-tests/                  21 tests, incl. the full pipeline over HTTP against a mock OpenAI-compatible server
+tests/                  30 tests, incl. the full pipeline over HTTP against a mock OpenAI-compatible server
 .env.example            endpoint settings template (copy to .env)
 ```
 

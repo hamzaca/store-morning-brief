@@ -2,10 +2,10 @@
 
 For each call, LLMClient:
   1. asks the Router which model this agent should use (tier, escalation, budget),
-  2. looks up the exact-match cache, then the semantic cache (if enabled for the role),
+  2. looks up the exact-match cache,
   3. calls the provider and bills the tokens with the model's price
      (tokens served from the provider's prefix cache are billed at the cached price),
-  4. writes the response back to the caches and appends a CallRecord to the tracker.
+  4. writes the response back to the cache and appends a CallRecord to the tracker.
 
 The CostTracker is per brief (one store-day); the caches are shared by all briefs of
 a run, which is where most of the savings come from.
@@ -18,8 +18,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from ..cache.embeddings import build_embedder
-from ..cache.store import KVCache, SemanticCache, stable_hash
+from ..cache.store import KVCache, stable_hash
 from ..config import ModelSpec, Profile, Settings
 from .base import LLMRequest, Message
 from .providers import build_provider
@@ -48,7 +47,7 @@ class CallRecord:
     output_tokens: int = 0
     cost_usd: float = 0.0
     saved_usd: float = 0.0          # what this call would have cost without any cache
-    cache: str = "miss"             # miss | exact | semantic
+    cache: str = "miss"             # miss | exact
     latency_ms: float = 0.0
     escalated: bool = False
     ok: bool = True
@@ -137,8 +136,6 @@ class Router:
 class CachePolicy:
     llm: bool = False                 # exact-match response cache
     tools: bool = False               # tool result cache
-    semantic_roles: tuple[str, ...] = ()  # roles allowed to use the semantic cache
-    semantic_threshold: float = 0.95
     ttl_s: float | None = 24 * 3600   # retail data changes daily
 
 
@@ -158,12 +155,8 @@ class LLMClient:
         self._providers: dict[str, Any] = {}
         self._plock = threading.Lock()
         self.kv: KVCache | None = None
-        self.sem: SemanticCache | None = None
         if cache_dir and (self.policy.llm or self.policy.tools):
             self.kv = KVCache(Path(cache_dir) / "kv.sqlite", default_ttl_s=self.policy.ttl_s)
-        if cache_dir and self.policy.semantic_roles:
-            embed = build_embedder(profile.embed, settings.providers)
-            self.sem = SemanticCache(Path(cache_dir) / "semantic.sqlite", embed, self.policy.semantic_threshold)
 
     # -- providers ---------------------------------------------------------
     def provider(self, spec: ModelSpec):
@@ -190,19 +183,7 @@ class LLMClient:
                 tracker.add(rec)
                 return LLMResult(hit["text"], model_alias, rec)
 
-        # 2) semantic cache (only for roles where a near-duplicate answer is acceptable)
-        sem_ns = None
-        if cacheable and self.sem is not None and role in self.policy.semantic_roles:
-            sem_ns = f"{role}:{model_alias}:{stable_hash(messages[:-1])[:16]}"
-            got = self.sem.get(sem_ns, messages[-1]["content"])
-            if got is not None:
-                val, sim = got
-                rec = CallRecord(role, model_alias, saved_usd=val["cost_usd"], cache="semantic", latency_ms=5.0,
-                                 escalated=escalated, note=f"sim={sim:.3f}")
-                tracker.add(rec)
-                return LLMResult(val["text"], model_alias, rec)
-
-        # 3) provider call
+        # 2) provider call
         req = LLMRequest(messages=messages, model=spec.model, json_mode=json_mode, temperature=temperature,
                          max_output_tokens=max_output_tokens,
                          meta={**(meta or {}), "role": role, "alias": model_alias, **spec.extra})
@@ -212,19 +193,15 @@ class LLMClient:
         cost = spec.price.cost(resp.input_tokens, resp.output_tokens, resp.cached_input_tokens)
         full = spec.price.cost(resp.input_tokens, resp.output_tokens, 0)
         rec = CallRecord(role, model_alias, resp.input_tokens, resp.cached_input_tokens, resp.output_tokens,
-                         cost_usd=cost, saved_usd=full - cost, latency_ms=latency, escalated=escalated)
+                         cost_usd=cost, saved_usd=full - cost, latency_ms=latency, escalated=escalated,
+                         note="reply cut off at max_output_tokens" if resp.truncated else "")
         tracker.add(rec)
 
-        # 4) write back
-        value = {"text": resp.text, "cost_usd": full}
-        if cacheable and self.kv is not None and self.policy.llm:
-            self.kv.set("llm", key, value)
-        if sem_ns is not None and self.sem is not None:
-            self.sem.set(sem_ns, messages[-1]["content"], value)
+        # 3) write back (a cut-off reply is never worth replaying)
+        if cacheable and self.kv is not None and self.policy.llm and not resp.truncated:
+            self.kv.set("llm", key, {"text": resp.text, "cost_usd": full})
         return LLMResult(resp.text, model_alias, rec)
 
     def close(self) -> None:
         if self.kv:
             self.kv.close()
-        if self.sem:
-            self.sem.close()

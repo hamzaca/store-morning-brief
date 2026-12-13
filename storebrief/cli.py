@@ -24,7 +24,6 @@ def add_llm_args(p: argparse.ArgumentParser) -> None:
     g.add_argument("--small-model", help="model for the narrow agents")
     g.add_argument("--large-model", help="model for investigator and writer (default: small model)")
     g.add_argument("--judge-model", help="model for the LLM-as-judge (default: large model)")
-    g.add_argument("--embed-model", help="embedding model for the semantic cache, served by the same endpoint")
     g.add_argument("--price-small", metavar="IN/OUT[/CACHED]", help="USD per 1M tokens, e.g. 0.15/0.60/0.075")
     g.add_argument("--price-large", metavar="IN/OUT[/CACHED]")
     g.add_argument("--price-judge", metavar="IN/OUT[/CACHED]")
@@ -42,8 +41,6 @@ def apply_llm_args(a: argparse.Namespace) -> None:
         v = getattr(a, attr, None)
         if v:
             os.environ[env] = v
-    if getattr(a, "embed_model", None):
-        os.environ["LLM_EMBED"] = "openai:" + a.embed_model
     for tier in ("small", "large", "judge"):
         v = getattr(a, f"price_{tier}", None)
         if v:
@@ -109,19 +106,11 @@ def _check(a: argparse.Namespace) -> None:
                   f"{r.input_tokens} in / {r.output_tokens} out  ${r.cost_usd:.6f}"
                   + (f"  [adapted: {', '.join(adapted)}]" if adapted else ""))
             if not good:
-                print(f"        reply: {res.text[:200]!r}")
+                print(f"        reply: {res.text[:200]!r} {r.note}")
                 ok_all = False
         except Exception as e:
             ok_all = False
             print(f"  {tier:<5} -> {spec.model:<32} FAILED: {e}")
-    if prof.embed.startswith(("openai:", "ollama:")):
-        try:
-            from .cache.embeddings import build_embedder
-            v = build_embedder(prof.embed, settings.providers)("health check")
-            print(f"  embed -> {prof.embed} OK (dim {len(v)})")
-        except Exception as e:
-            ok_all = False
-            print(f"  embed -> {prof.embed} FAILED: {e}")
     print("all good" if ok_all else "some checks failed")
     if not ok_all:
         raise SystemExit(1)
@@ -134,8 +123,7 @@ def _brief(a: argparse.Namespace) -> None:
     a.profile = resolve_profile(a.profile)
     if a.profile == "openai":
         print(f"endpoint: {endpoint_label()}")
-    cfg = RunConfig(routing=a.routing, cache=not a.no_cache, semantic_cache=a.semantic_cache, critic=not a.no_critic,
-                    budget_usd=a.budget)
+    cfg = RunConfig(routing=a.routing, cache=not a.no_cache, critic=not a.no_critic, budget_usd=a.budget)
     rt = build_runtime(a.profile, cfg, cache_dir=Path(a.cache_dir), db_path=a.db)
     r = rt.pipeline.run(a.store, a.date)
     print(f"\n=== {a.store} | {a.date} | profile={a.profile} routing={a.routing} ===\n")
@@ -182,7 +170,6 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--profile", default="auto", help="auto = 'openai' if an endpoint is configured, else 'offline'")
     b.add_argument("--routing", default="tiered", choices=["all_small", "all_large", "tiered", "cascade"])
     b.add_argument("--no-cache", action="store_true")
-    b.add_argument("--semantic-cache", action="store_true")
     b.add_argument("--no-critic", action="store_true")
     b.add_argument("--budget", type=float, default=None, help="USD budget per brief")
     b.add_argument("--trace", action="store_true", help="print every agent step and tool call")

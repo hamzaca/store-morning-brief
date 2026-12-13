@@ -19,6 +19,7 @@ from typing import Any, Type
 
 from pydantic import BaseModel, ValidationError
 
+from ..llm.base import LLMError
 from ..llm.client import CostTracker, LLMClient, Router
 from ..llm.jsonutil import parse_json
 from ..tools.registry import ToolRegistry, compact
@@ -65,11 +66,10 @@ def system_prompt(role: str, tools: ToolRegistry) -> str:
 
 def run_agent(env: AgentEnv, role: str, task: str, out_model: Type[BaseModel], *, max_steps: int = 4,
               meta: dict[str, Any] | None = None, escalated: bool = False,
-              extra_system: str | None = None, prior: list[dict[str, str]] | None = None) -> AgentResult:
+              prior: list[dict[str, str]] | None = None) -> AgentResult:
     allowed = ROLE_TOOLS[role]
     system = system_prompt(role, env.tools)
-    user = task + ("\n\n" + extra_system if extra_system else "")
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     # Continuing an earlier conversation (e.g. a revision) keeps the old prefix
     # byte-identical, so the provider can bill it at the cached-input price.
     messages += list(prior or [])
@@ -79,13 +79,15 @@ def run_agent(env: AgentEnv, role: str, task: str, out_model: Type[BaseModel], *
     forced = False
     step = 0
     while True:
-        last_step = step >= max_steps - 1 or not allowed
         if step >= max_steps and not forced:
             _say(messages, "Step budget reached. Reply now with your \"final\" answer.")
             forced = True
-        res = env.client.chat(messages, role=role, model_alias=model, tracker=env.tracker,
-                              meta={**(meta or {}), "step": step, "forced": forced, "last_step": last_step},
-                              escalated=escalated)
+        try:
+            res = env.client.chat(messages, role=role, model_alias=model, tracker=env.tracker, meta=meta,
+                                  escalated=escalated)
+        except LLMError as e:   # one failed call must not kill the other agents of the brief
+            result.error = str(e)
+            break
         result.latency_ms += res.record.latency_ms
         step += 1
         error = None
@@ -105,7 +107,8 @@ def run_agent(env: AgentEnv, role: str, task: str, out_model: Type[BaseModel], *
                 error = "Your final answer does not match the output schema: " + "; ".join(
                     f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors()[:5])
         elif obj is not None and obj.get("tool_calls") and allowed and not forced:
-            calls = obj["tool_calls"][:MAX_CALLS_PER_STEP]
+            calls = obj["tool_calls"]
+            calls = (calls if isinstance(calls, list) else [calls])[:MAX_CALLS_PER_STEP]   # one call sent without the list
             outputs = []
             t0 = time.perf_counter()
             for c in calls:
@@ -117,8 +120,6 @@ def run_agent(env: AgentEnv, role: str, task: str, out_model: Type[BaseModel], *
             result.steps.append({"thought": obj.get("thought", ""), "tool_calls": [{"name": o["tool"], "args": o["args"]} for o in outputs]})
             messages.append({"role": "assistant", "content": compact(obj)})
             messages.append({"role": "user", "content": "TOOL_RESULTS:\n" + compact(outputs)})
-            if step >= max_steps + 1:
-                break
             continue
         elif obj is not None:
             error = "Reply with either \"tool_calls\" or \"final\"." if not forced else "Reply with \"final\" now."
@@ -130,13 +131,13 @@ def run_agent(env: AgentEnv, role: str, task: str, out_model: Type[BaseModel], *
             messages.append({"role": "assistant", "content": res.text[:2000]})
             _say(messages, error + " Reply again with one valid JSON object.")
             continue
-        result.error = error
+        result.error = f"{error} ({res.record.note})" if res.record.note else error
         break
 
-    if not escalated and env.router.can_escalate:
+    # over 80% of the budget the router would send the retry to the small model again: same call, same failure
+    if not escalated and env.router.can_escalate and not env.tracker.over_budget(0.8):
         env.tracker.event(f"cascade: {role} escalated to large after invalid output")
-        retry = run_agent(env, role, task, out_model, max_steps=max_steps, meta=meta, escalated=True,
-                          extra_system=extra_system, prior=prior)
+        retry = run_agent(env, role, task, out_model, max_steps=max_steps, meta=meta, escalated=True, prior=prior)
         retry.latency_ms += result.latency_ms
         return retry
     return result

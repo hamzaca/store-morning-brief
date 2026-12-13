@@ -48,7 +48,7 @@ models:
   sim-small: {provider: sim, model: sim-small, quality: 0.70, price: {input: 0.30, cached_input: 0.03, output: 1.50}}
   sim-large: {provider: sim, model: sim-large, quality: 0.96, price: {input: 2.00, cached_input: 0.20, output: 12.00}}
 
-  # --- Local models through Ollama (ollama pull qwen3:4b qwen3:14b nomic-embed-text)
+  # --- Local models through Ollama (ollama pull qwen3:4b qwen3:14b)
   qwen3-4b:  {provider: ollama, model: "qwen3:4b",  price: {input: 0, output: 0}}
   qwen3-14b: {provider: ollama, model: "qwen3:14b", price: {input: 0, output: 0}}
 
@@ -62,10 +62,9 @@ models:
 #   large -> strong model for open-ended investigation and the final brief
 #   judge -> model used by the LLM-as-judge (keep it >= large, and ideally a
 #            different family than the models being judged)
-# embed: "hash" (offline feature hashing) or "ollama:<embedding model>"
 profiles:
-  openai:  {small: llm-small,         large: llm-large,    judge: llm-judge,  embed: "${LLM_EMBED:-hash}"}
-  offline: {small: sim-small,         large: sim-large,    judge: sim-large,  embed: hash}
-  local:   {small: qwen3-4b,          large: qwen3-14b,    judge: qwen3-14b,  embed: "ollama:nomic-embed-text"}
-  gemini:  {small: gemini-flash-lite, large: gemini-flash, judge: gemini-pro, embed: hash}
-  hybrid:  {small: qwen3-4b,          large: gemini-flash, judge: gemini-pro, embed: "ollama:nomic-embed-text"}
+  openai:  {small: llm-small,         large: llm-large,    judge: llm-judge}
+  offline: {small: sim-small,         large: sim-large,    judge: sim-large}
+  local:   {small: qwen3-4b,          large: qwen3-14b,    judge: qwen3-14b}
+  gemini:  {small: gemini-flash-lite, large: gemini-flash, judge: gemini-pro}
+  hybrid:  {small: qwen3-4b,          large: gemini-flash, judge: gemini-pro}

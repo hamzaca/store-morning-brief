@@ -9,6 +9,7 @@ from storebrief.llm.base import LLMRequest
 from storebrief.llm.providers import GeminiProvider, OllamaProvider, OpenAICompatProvider
 
 SEEN: list = []
+FLAKY = {"left": 0}   # how many 429s /v1/chat/completions still has to answer
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -20,8 +21,12 @@ class Handler(BaseHTTPRequestHandler):
         SEEN.append((self.path, dict(self.headers), body))
         if self.path == "/api/chat":
             out = {"message": {"content": '{"final": {"ok": true}}'}, "prompt_eval_count": 120, "eval_count": 9}
+        elif self.path == "/v1/chat/completions" and FLAKY["left"] > 0:
+            FLAKY["left"] -= 1
+            self.send_response(429); self.send_header("Retry-After", "0"); self.send_header("Content-Length", "0")
+            self.end_headers(); return
         elif self.path == "/v1/chat/completions":
-            out = {"choices": [{"message": {"content": '{"final": {}}'}}],
+            out = {"choices": [{"message": {"content": '{"final": {}}'}, "finish_reason": "length"}],
                    "usage": {"prompt_tokens": 2000, "completion_tokens": 50, "prompt_tokens_details": {"cached_tokens": 1024}}}
         elif ":generateContent" in self.path:
             out = {"candidates": [{"content": {"parts": [{"text": "thinking...", "thought": True}, {"text": '{"final": 1}'}]}}],
@@ -61,6 +66,14 @@ def test_openai_compat_reports_cached_tokens(server, monkeypatch):
     _, headers, body = SEEN[-1]
     assert {k.lower(): v for k, v in headers.items()}["authorization"] == "Bearer secret" and body["response_format"] == {"type": "json_object"}
     assert (r.input_tokens, r.cached_input_tokens, r.output_tokens) == (2000, 1024, 50)
+    assert r.truncated                                        # finish_reason "length" is not lost
+
+
+def test_rate_limit_is_retried_after_the_wait_the_server_asks_for(server):
+    FLAKY["left"] = 2
+    n = len(SEEN)
+    r = OpenAICompatProvider("x", base_url=server + "/v1").complete(REQ)
+    assert r.output_tokens == 50 and len(SEEN) == n + 3       # two 429s, then the answer
 
 
 def test_gemini_maps_system_drops_thoughts_and_bills_them(server, monkeypatch):

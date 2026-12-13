@@ -19,6 +19,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ..llm.base import LLMError
 from ..llm.client import CostTracker, LLMClient
 from ..llm.jsonutil import parse_json
 from ..tools.registry import compact
@@ -78,8 +79,11 @@ class Judge:
     def _ask(self, system: str, user: str, meta: dict[str, Any]) -> dict[str, Any] | None:
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         for attempt in range(2):
-            res = self.client.chat(msgs, role="judge", model_alias=self.model, tracker=self.tracker,
-                                   meta={"task": meta, "attempt": attempt}, max_output_tokens=800)
+            try:
+                res = self.client.chat(msgs, role="judge", model_alias=self.model, tracker=self.tracker,
+                                       meta={"task": meta, "attempt": attempt}, max_output_tokens=800)
+            except LLMError:   # "not judged" for this brief; one failed call must not lose the whole run
+                return None
             try:
                 obj = parse_json(res.text)
                 if isinstance(obj, dict):

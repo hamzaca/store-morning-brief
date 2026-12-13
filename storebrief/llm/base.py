@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Protocol
+from typing import Any
 
 Message = dict[str, str]  # {"role": "system" | "user" | "assistant", "content": str}
 
@@ -26,13 +26,7 @@ class LLMResponse:
     output_tokens: int
     cached_input_tokens: int = 0    # tokens the provider served from its own prefix cache
     latency_ms: float = 0.0
-    raw: Any = None
-
-
-class Provider(Protocol):
-    name: str
-
-    def complete(self, req: LLMRequest) -> LLMResponse: ...
+    truncated: bool = False         # the reply stopped at the token limit
 
 
 class LLMError(RuntimeError):

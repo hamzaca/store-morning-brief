@@ -8,7 +8,7 @@
         0.8842592592592592,
         0.9861111111111112
       ],
-      "precision": 0.9027777777777778,
+      "precision": 0.9444444444444444,
       "top_priority_hit": 0.9722222222222222,
       "numeric_faithfulness": 1.0,
       "judge_overall": 4.877777777777778,
@@ -37,12 +37,12 @@
       "escalations": 0,
       "invalid_outputs": 6,
       "budget_events": 0,
-      "latency_p50_ms": 16222.162636499968,
-      "latency_p95_ms": 21579.244640750163,
+      "latency_p50_ms": 16251.529900008756,
+      "latency_p95_ms": 21609.246099987715,
       "cost_by_role": {
         "sales": 0.23913600000000002,
-        "inventory": 0.25287599999999993,
         "staffing": 0.132444,
+        "inventory": 0.25287599999999993,
         "context": 0.06005999999999999,
         "investigator": 0.233239,
         "writer": 0.260596,
@@ -57,7 +57,7 @@
         0.7962962962962963,
         0.9351851851851851
       ],
-      "precision": 0.7962962962962963,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9444444444444444,
       "numeric_faithfulness": 0.9974747474747474,
       "judge_overall": 4.822222222222223,
@@ -86,8 +86,8 @@
       "escalations": 0,
       "invalid_outputs": 21,
       "budget_events": 0,
-      "latency_p50_ms": 6013.277928000005,
-      "latency_p95_ms": 8503.96910024988,
+      "latency_p50_ms": 6036.087499997038,
+      "latency_p95_ms": 8511.171024990223,
       "cost_by_role": {
         "sales": 0.03359010000000001,
         "inventory": 0.0365442,
@@ -127,7 +127,7 @@
         0.824074074074074,
         0.9583333333333334
       ],
-      "precision": 0.7962962962962963,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9722222222222222,
       "numeric_faithfulness": 1.0,
       "judge_overall": 4.838888888888889,
@@ -156,8 +156,8 @@
       "escalations": 0,
       "invalid_outputs": 15,
       "budget_events": 0,
-      "latency_p50_ms": 11941.135633999984,
-      "latency_p95_ms": 17835.039576249936,
+      "latency_p50_ms": 11967.595000014237,
+      "latency_p95_ms": 17851.18922496742,
       "cost_by_role": {
         "sales": 0.03359010000000001,
         "inventory": 0.0365442,
@@ -197,7 +197,7 @@
         0.824074074074074,
         0.9583333333333334
       ],
-      "precision": 0.7962962962962963,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9722222222222222,
       "numeric_faithfulness": 1.0,
       "judge_overall": 4.838888888888889,
@@ -212,28 +212,28 @@
         "prioritization": 4.888888888888889,
         "concision": 5.0
       },
-      "cost_per_brief": 0.016409463888888885,
-      "cost_total": 0.5907407,
-      "saved_total": 0.008558099999999999,
-      "cost_without_cache": 0.5992988,
-      "cost_month_projection": 492.2839166666666,
+      "cost_per_brief": 0.016411130555555552,
+      "cost_total": 0.5908007,
+      "saved_total": 0.0084981,
+      "cost_without_cache": 0.5992987999999999,
+      "cost_month_projection": 492.3339166666666,
       "llm_calls_per_brief": 12.583333333333334,
       "llm_cache_hit_rate": 0.04415011037527594,
       "tool_cache_hit_rate": 0.12099644128113879,
       "input_tokens": 342045,
       "cached_input_tokens": 2284,
-      "output_tokens": 45315,
+      "output_tokens": 45355,
       "escalations": 0,
       "invalid_outputs": 15,
       "budget_events": 0,
-      "latency_p50_ms": 11956.83837049996,
-      "latency_p95_ms": 17840.711777249744,
+      "latency_p50_ms": 12287.800650002417,
+      "latency_p95_ms": 18395.14117503017,
       "cost_by_role": {
         "sales": 0.03359010000000001,
         "inventory": 0.0365442,
         "staffing": 0.019488899999999993,
-        "context": 0.0039074999999999995,
-        "investigator": 0.22704500000000002,
+        "context": 0.003967499999999999,
+        "investigator": 0.22704500000000005,
         "writer": 0.2599818,
         "critic": 0.010183199999999998
       },
@@ -244,7 +244,7 @@
           "ci_high": 0.03703703703703704,
           "p_value": 0.32156784321567844
         },
-        "cost_ratio": 0.47303797255495766,
+        "cost_ratio": 0.47308601779435505,
         "judge_overall": {
           "diff": -0.038888888888888876,
           "ci_low": -0.11111111111111113,
@@ -267,7 +267,7 @@
         0.824074074074074,
         0.9583333333333334
       ],
-      "precision": 0.7962962962962963,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9722222222222222,
       "numeric_faithfulness": 1.0,
       "judge_overall": 4.838888888888889,
@@ -296,13 +296,13 @@
       "escalations": 0,
       "invalid_outputs": 15,
       "budget_events": 0,
-      "latency_p50_ms": 13.970390500124267,
-      "latency_p95_ms": 18.82095649995199,
+      "latency_p50_ms": 11.709549982682802,
+      "latency_p95_ms": 21.814875008596573,
       "cost_by_role": {
         "sales": 0.0,
         "inventory": 0.0,
-        "context": 0.0,
         "staffing": 0.0,
+        "context": 0.0,
         "investigator": 0.0,
         "writer": 0.0,
         "critic": 0.0
@@ -331,7 +331,7 @@
         0.7962962962962963,
         0.9351851851851851
       ],
-      "precision": 0.7962962962962963,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9444444444444444,
       "numeric_faithfulness": 0.9974747474747474,
       "judge_overall": 4.822222222222223,
@@ -346,27 +346,27 @@
         "prioritization": 4.888888888888889,
         "concision": 5.0
       },
-      "cost_per_brief": 0.007179762777777777,
-      "cost_total": 0.25847146,
-      "saved_total": 0.007554539999999999,
+      "cost_per_brief": 0.007171954444444443,
+      "cost_total": 0.25819036,
+      "saved_total": 0.00783564,
       "cost_without_cache": 0.266026,
-      "cost_month_projection": 215.39288333333332,
+      "cost_month_projection": 215.1586333333333,
       "llm_calls_per_brief": 12.75,
-      "llm_cache_hit_rate": 0.04793028322440087,
+      "llm_cache_hit_rate": 0.05010893246187364,
       "tool_cache_hit_rate": 0.12099644128113879,
-      "input_tokens": 344369,
+      "input_tokens": 343837,
       "cached_input_tokens": 3471,
-      "output_tokens": 44594,
+      "output_tokens": 44513,
       "escalations": 22,
       "invalid_outputs": 20,
       "budget_events": 0,
-      "latency_p50_ms": 6855.260585999974,
-      "latency_p95_ms": 11955.182812,
+      "latency_p50_ms": 6897.790000007613,
+      "latency_p95_ms": 12057.219124995265,
       "cost_by_role": {
         "sales": 0.03359010000000001,
-        "staffing": 0.019488899999999993,
-        "context": 0.0034644,
         "inventory": 0.0365442,
+        "staffing": 0.019488899999999993,
+        "context": 0.0031832999999999996,
         "investigator": 0.03187925999999999,
         "writer": 0.1234921,
         "critic": 0.010012499999999997
@@ -378,7 +378,7 @@
           "ci_high": 0.013888888888888888,
           "p_value": 0.14128587141285873
         },
-        "cost_ratio": 0.2069720528849965,
+        "cost_ratio": 0.2067469609384196,
         "judge_overall": {
           "diff": -0.05555555555555555,
           "ci_low": -0.12777777777777782,
@@ -401,7 +401,7 @@
         0.7962962962962963,
         0.9351851851851851
       ],
-      "precision": 0.7962962962962963,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9444444444444444,
       "numeric_faithfulness": 0.9974747474747474,
       "judge_overall": 4.822222222222223,
@@ -430,12 +430,12 @@
       "escalations": 22,
       "invalid_outputs": 20,
       "budget_events": 0,
-      "latency_p50_ms": 15.824725500109707,
-      "latency_p95_ms": 21.493001749901396,
+      "latency_p50_ms": 11.333900012774393,
+      "latency_p95_ms": 22.678575019235723,
       "cost_by_role": {
         "sales": 0.0,
-        "context": 0.0,
         "inventory": 0.0,
+        "context": 0.0,
         "staffing": 0.0,
         "investigator": 0.0,
         "writer": 0.0,
@@ -460,12 +460,12 @@
     "cascade+cache+budget": {
       "n": 36,
       "valid_rate": 1.0,
-      "recall": 0.8703703703703703,
+      "recall": 0.8611111111111112,
       "recall_ci": [
-        0.7962962962962963,
-        0.9351851851851851
+        0.787037037037037,
+        0.9305555555555554
       ],
-      "precision": 0.8055555555555556,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9444444444444444,
       "numeric_faithfulness": 0.9974747474747474,
       "judge_overall": 4.816666666666666,
@@ -480,39 +480,39 @@
         "prioritization": 4.888888888888889,
         "concision": 5.0
       },
-      "cost_per_brief": 0.006192368333333333,
-      "cost_total": 0.22292526000000001,
-      "saved_total": 0.00520644,
-      "cost_without_cache": 0.22813170000000002,
-      "cost_month_projection": 185.77105,
-      "llm_calls_per_brief": 12.444444444444445,
-      "llm_cache_hit_rate": 0.049107142857142856,
+      "cost_per_brief": 0.006205893333333333,
+      "cost_total": 0.22341216,
+      "saved_total": 0.0052688399999999995,
+      "cost_without_cache": 0.228681,
+      "cost_month_projection": 186.1768,
+      "llm_calls_per_brief": 12.5,
+      "llm_cache_hit_rate": 0.04888888888888889,
       "tool_cache_hit_rate": 0.11152416356877323,
-      "input_tokens": 332610,
+      "input_tokens": 334243,
       "cached_input_tokens": 1172,
-      "output_tokens": 43386,
+      "output_tokens": 43384,
       "escalations": 15,
-      "invalid_outputs": 18,
-      "budget_events": 6,
-      "latency_p50_ms": 6707.169556499972,
-      "latency_p95_ms": 10707.137316499986,
+      "invalid_outputs": 19,
+      "budget_events": 5,
+      "latency_p50_ms": 6909.021600011885,
+      "latency_p95_ms": 10781.744800023822,
       "cost_by_role": {
         "sales": 0.03359010000000001,
-        "staffing": 0.019488899999999993,
         "inventory": 0.0365442,
-        "context": 0.0034644,
-        "investigator": 0.028088159999999997,
-        "writer": 0.0925302,
-        "critic": 0.009219299999999998
+        "staffing": 0.019488899999999993,
+        "context": 0.003402,
+        "investigator": 0.02807856,
+        "writer": 0.09243989999999999,
+        "critic": 0.009868499999999997
       },
       "vs_baseline": {
         "recall": {
-          "diff": -0.06944444444444445,
-          "ci_low": -0.1527777777777778,
-          "ci_high": 0.013888888888888888,
-          "p_value": 0.14128587141285873
+          "diff": -0.07870370370370369,
+          "ci_low": -0.16203703703703706,
+          "ci_high": 0.0046296296296296285,
+          "p_value": 0.10288971102889712
         },
-        "cost_ratio": 0.17850829140718902,
+        "cost_ratio": 0.17889817852489903,
         "judge_overall": {
           "diff": -0.061111111111111116,
           "ci_low": -0.13333333333333341,
@@ -524,7 +524,7 @@
         "win": 0.08333333333333333,
         "tie": 0.75,
         "loss": 0.16666666666666666,
-        "position_consistency": 0.6388888888888888
+        "position_consistency": 0.6111111111111112
       }
     },
     "cascade+cache+budget (rerun)": {
@@ -535,7 +535,7 @@
         0.7962962962962963,
         0.9351851851851851
       ],
-      "precision": 0.7962962962962963,
+      "precision": 0.837962962962963,
       "top_priority_hit": 0.9444444444444444,
       "numeric_faithfulness": 0.9974747474747474,
       "judge_overall": 4.822222222222223,
@@ -550,30 +550,30 @@
         "prioritization": 4.888888888888889,
         "concision": 5.0
       },
-      "cost_per_brief": 0.0012242444444444443,
-      "cost_total": 0.0440728,
-      "saved_total": 0.2219532,
+      "cost_per_brief": 0.0012034444444444445,
+      "cost_total": 0.043324,
+      "saved_total": 0.222702,
       "cost_without_cache": 0.266026,
-      "cost_month_projection": 36.72733333333333,
+      "cost_month_projection": 36.10333333333333,
       "llm_calls_per_brief": 12.75,
-      "llm_cache_hit_rate": 0.9433551198257081,
+      "llm_cache_hit_rate": 0.9477124183006536,
       "tool_cache_hit_rate": 0.9715302491103203,
-      "input_tokens": 24576,
+      "input_tokens": 22705,
       "cached_input_tokens": 2299,
-      "output_tokens": 4329,
+      "output_tokens": 4204,
       "escalations": 22,
       "invalid_outputs": 20,
       "budget_events": 0,
-      "latency_p50_ms": 16.414483000102337,
-      "latency_p95_ms": 6270.291157499933,
+      "latency_p50_ms": 13.886099994415417,
+      "latency_p95_ms": 6865.394575004384,
       "cost_by_role": {
-        "sales": 0.0,
         "inventory": 0.0,
+        "sales": 0.0,
         "staffing": 0.0,
         "context": 0.0,
-        "investigator": 0.0037911,
-        "writer": 0.0383203,
-        "critic": 0.0019614
+        "investigator": 0.0038006999999999997,
+        "writer": 0.038247100000000006,
+        "critic": 0.0012762
       },
       "vs_baseline": {
         "recall": {
@@ -582,7 +582,7 @@
           "ci_high": 0.013888888888888888,
           "p_value": 0.14128587141285873
         },
-        "cost_ratio": 0.03529147044857438,
+        "cost_ratio": 0.03469186586089462,
         "judge_overall": {
           "diff": -0.05555555555555555,
           "ci_low": -0.12777777777777782,
@@ -595,9 +595,9 @@
   "baseline": "all_large",
   "judge_cost": {
     "calls": 693,
-    "cost_usd": 0.528836,
-    "saved_usd": 1.742376,
-    "input_tokens": 216127,
+    "cost_usd": 0.527574,
+    "saved_usd": 1.743634,
+    "input_tokens": 215496,
     "cached_input_tokens": 1550,
     "output_tokens": 8281,
     "cache_hits": 534,
@@ -605,10 +605,10 @@
     "escalations": 0,
     "invalid_outputs": 9,
     "cost_by_role": {
-      "judge": 0.5288359999999998
+      "judge": 0.5275739999999998
     },
     "cost_by_model": {
-      "sim-large": 0.5288359999999998
+      "sim-large": 0.5275739999999998
     },
     "events": []
   },
@@ -622,27 +622,26 @@
     "tiered+cache"
   ],
   "judge_calibration": {
-    "spearman_coverage_vs_recall": 0.9944177426075352,
-    "spearman_faithfulness_vs_numeric": -0.006966079066301545,
-    "pairwise_position_consistency": 0.6277777777777778,
-    "n": 324
+    "spearman_coverage_vs_recall": 0.9995607291683504,
+    "spearman_faithfulness_vs_numeric": -0.008093783730755902,
+    "pairwise_position_consistency": 0.6222222222222222,
+    "n": 216
   },
   "meta": {
     "profile": "offline",
     "models": {
-      "name": "offline",
       "small": "sim-small",
       "large": "sim-large",
-      "judge": "sim-large",
-      "embed": "hash"
+      "judge": "sim-large"
     },
-    "bench_file": "/home/claude/storebrief/config/bench.yaml",
+    "endpoint": null,
+    "bench_file": "config/bench.yaml",
     "n_store_days": 36,
     "dates": [
       "2026-11-24",
       "2026-11-25",
       "2026-11-26"
     ],
-    "created": "2026-12-13T14:56:28"
+    "created": "2026-12-13T16:58:29"
   }
 }

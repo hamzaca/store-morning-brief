@@ -1,10 +1,8 @@
 import time
 
-import numpy as np
 import pytest
 
-from storebrief.cache.embeddings import hash_embedder
-from storebrief.cache.store import KVCache, SemanticCache
+from storebrief.cache.store import KVCache
 from storebrief.config import Price, load_settings
 from storebrief.llm.client import CachePolicy, CostTracker, LLMClient, Router
 from storebrief.llm.jsonutil import parse_json
@@ -30,15 +28,6 @@ def test_kv_cache_ttl(tmp_path):
     assert kv.get("ns", "k") == {"v": 1}
     time.sleep(0.08)
     assert kv.get("ns", "k") is None
-
-
-def test_semantic_cache_numeric_guard(tmp_path):
-    sc = SemanticCache(tmp_path / "s.sqlite", hash_embedder(), threshold=0.8)
-    sc.set("ns", "sales of tennis balls were 120 against a forecast of 40", {"text": "spike"})
-    assert sc.get("ns", "sales of tennis balls were 120 against a forecast of 40 units")[0] == {"text": "spike"}
-    # nearly identical wording, different numbers: must NOT reuse the answer
-    assert sc.get("ns", "sales of tennis balls were 12 against a forecast of 40") is None
-    assert sc.blocked_by_guard == 1
 
 
 def test_router_tiers_escalation_and_budget():

@@ -9,6 +9,7 @@ provider's own prefix cache when the API reports them, so cost accounting is exa
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -20,7 +21,7 @@ from .base import LLMError, LLMRequest, LLMResponse, estimate_tokens
 
 
 def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str] | None = None, timeout: float = 300) -> dict:
-    """POST JSON with retries on 429/5xx and network errors."""
+    """POST JSON with retries on 429/5xx and network errors. Every failure is raised as LLMError."""
     body = json.dumps(payload).encode()
     req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", **(headers or {})})
     last_err: Exception | None = None
@@ -31,15 +32,18 @@ def _post_json(url: str, payload: dict[str, Any], headers: dict[str, str] | None
         except urllib.error.HTTPError as e:
             detail = e.read().decode(errors="replace")[:1500]
             if e.code in (429, 500, 502, 503, 504) and attempt < 3:
-                time.sleep(2 ** attempt)
+                # shortcut: a Retry-After given as an HTTP date is ignored, upgrade if a provider sends one
+                wait = e.headers.get("Retry-After") or ""
+                time.sleep(min(float(wait), 60) if wait.replace(".", "", 1).isdigit() else 4 ** attempt)
                 last_err = LLMError(f"HTTP {e.code} from {url}: {detail[:400]}", e.code, detail)
                 continue
             raise LLMError(f"HTTP {e.code} from {url}: {detail[:400]}", e.code, detail) from e
-        except urllib.error.URLError as e:
-            last_err = LLMError(f"Cannot reach {url}: {e.reason}")
+        except (OSError, ValueError, http.client.HTTPException) as e:   # unreachable, reset, timeout, non-JSON body
+            last_err = LLMError(f"Request to {url} failed: {type(e).__name__}: {getattr(e, 'reason', e)}")
+            if isinstance(e, TimeoutError):   # the read already waited `timeout` seconds: do not wait again
+                break
             if attempt < 3:
                 time.sleep(1 + attempt)
-                continue
     raise last_err or LLMError(f"Request to {url} failed")
 
 
@@ -68,12 +72,8 @@ class OllamaProvider:
             input_tokens=int(data.get("prompt_eval_count") or estimate_tokens(json.dumps(req.messages))),
             output_tokens=int(data.get("eval_count") or estimate_tokens(text)),
             latency_ms=latency,
-            raw=data,
+            truncated=data.get("done_reason") == "length",
         )
-
-    def embed(self, model: str, texts: list[str]) -> list[list[float]]:
-        data = _post_json(f"{self.base_url}/api/embed", {"model": model, "input": texts})
-        return data["embeddings"]
 
 
 class OpenAICompatProvider:
@@ -147,7 +147,8 @@ class OpenAICompatProvider:
             raise LLMError(f"{self.name}: request kept failing after adapting parameters")
         latency = (time.perf_counter() - t0) * 1000
         try:
-            msg = data["choices"][0]["message"]
+            choice = data["choices"][0]
+            msg = choice["message"]
         except (KeyError, IndexError, TypeError):
             raise LLMError(f"{self.name}: unexpected response {json.dumps(data)[:400]}")
         text = msg.get("content") or ""
@@ -159,12 +160,8 @@ class OpenAICompatProvider:
             output_tokens=int(usage.get("completion_tokens") or estimate_tokens(text)),
             cached_input_tokens=int(cached),
             latency_ms=latency,
-            raw=data,
+            truncated=choice.get("finish_reason") == "length",
         )
-
-    def embed(self, model: str, texts: list[str]) -> list[list[float]]:
-        data = _post_json(f"{self.base_url}/embeddings", {"model": model, "input": texts}, self.headers, self.timeout)
-        return [d["embedding"] for d in sorted(data["data"], key=lambda d: d.get("index", 0))]
 
     def list_models(self) -> list[str]:
         req = urllib.request.Request(f"{self.base_url}/models", headers=self.headers)
@@ -215,7 +212,7 @@ class GeminiProvider:
             output_tokens=output or estimate_tokens(text),
             cached_input_tokens=int(u.get("cachedContentTokenCount") or 0),
             latency_ms=latency,
-            raw=data,
+            truncated=data["candidates"][0].get("finishReason") == "MAX_TOKENS",
         )
 
 
