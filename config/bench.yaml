@@ -1,0 +1,34 @@
+# Benchmark matrix: every config runs the full multi-agent pipeline on every
+# store-day of the eval set, then gets scored three ways:
+#   1. deterministic metrics against the ground-truth issues in the synthetic data
+#   2. an LLM-as-judge rubric (faithfulness, coverage, actionability, ...)
+#   3. a pairwise LLM-as-judge vs the baseline, run in both orders
+profile: auto               # auto: 'openai' when LLM_BASE_URL is set (.env or --base-url), else 'offline'
+
+eval_set:
+  dates: ["2026-11-24", "2026-11-25", "2026-11-26"]
+  stores: all               # or a list like [S01, S03, S07]
+
+baseline: all_large         # reference config for paired tests and pairwise judging
+
+judge:
+  rubric: true
+  pairwise: true
+
+# Cost projection shown in the report: briefs per month = stores x days
+projection: {stores: 1000, days_per_month: 30}
+
+workers: 4                  # store-days run in parallel
+
+# Run every cached config a second time with warm caches, as a "(rerun)" row.
+# This is the intraday-refresh case: the 11:00 refresh of a brief whose inputs
+# did not change should cost (almost) nothing.
+rerun_cached: true
+
+configs:
+  - {name: all_large,      routing: all_large, cache: false, critic: true}
+  - {name: all_small,      routing: all_small, cache: false, critic: true}
+  - {name: tiered,         routing: tiered,    cache: false, critic: true}
+  - {name: tiered+cache,   routing: tiered,    cache: true,  critic: true}
+  - {name: cascade+cache,  routing: cascade,   cache: true,  critic: true}
+  - {name: cascade+cache+budget, routing: cascade, cache: true, critic: true, budget_usd: 0.006}

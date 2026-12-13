@@ -1,0 +1,1064 @@
+config,store_id,brief_date,brief,human_overall_1to5
+all_large,S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+all_large,S02,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 35.0 missing hours - Understaffed by 35.0% today: required_hours 100.0, planned_hours 65.0, gap_pct -35.0
+2. (stockout [HIK-002], logistics) Transfer 18 units of HIK-002 from S03 today - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22",
+all_large,S03,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6",
+all_large,S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7
+2. (demand_spike [SKI-003], logistics) Transfer 32 units of SKI-003 from S03 today - Thermal base layer sold 2.95x forecast: sales 23, forecast 7.8, ratio 2.95",
+all_large,S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Transfer 18 units of RUN-005 from S06 today - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+all_large,S06,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (demand_spike [CYC-003], logistics) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06
+3. (demand_spike [SWI-002], logistics) Swimsuit above forecast - Swimsuit above forecast: sales 3, forecast 2.2",
+all_large,S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+all_large,S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+all_large,S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+all_large,S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+all_large,S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+all_large,S12,2026-11-24,"1 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6",
+all_large,S01,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Transfer 31 units of HIK-004 from S03 today - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03",
+all_large,S02,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Transfer 23 units of CYC-002 from S03 today - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04
+3. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 2, forecast 1.5",
+all_large,S03,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (demand_spike [FIT-003], logistics) Transfer 26 units of FIT-003 from S02 today - Resistance bands sold 2.97x forecast: sales 19, forecast 6.4, ratio 2.97",
+all_large,S04,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (demand_spike [RUN-001], logistics) Transfer 24 units of RUN-001 from S03 today - Road running shoes sold 2.93x forecast: sales 17, forecast 5.8, ratio 2.93",
+all_large,S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Transfer 32 units of SKI-004 from S07 today - Beanie at 0.26x forecast: sales 2, forecast 7.8, ratio 0.26
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+all_large,S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+all_large,S07,2026-11-25,"1 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21",
+all_large,S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+all_large,S09,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 33.0 missing hours - Understaffed by 36.7% today: required_hours 90.0, planned_hours 57.0, gap_pct -36.7
+2. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+all_large,S10,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6
+3. (demand_spike [FOO-004], logistics) Football jersey above forecast - Football jersey above forecast: sales 3, forecast 2.4",
+all_large,S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+all_large,S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+all_large,S01,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (promo_underperform [HIK-002], sport_leader) Check shelf price and end-cap placement of HIK-002 before opening - Promo on Packable rain jacket not working: realised_uplift 0.91, expected_uplift 1.6
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+all_large,S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Transfer 18 units of FIT-002 from S01 today - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+all_large,S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Transfer 20 units of FOO-002 from S04 today - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Transfer 29 units of SWI-001 from S04 today - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+all_large,S04,2026-11-26,"1 priorities today, starting with demand spike
+1. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+all_large,S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Transfer 17 units of HIK-003 from S06 today - Hiking boots at 0.24x forecast: sales 1, forecast 4.1, ratio 0.24
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6 (about 4.7 expected)",
+all_large,S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (demand_spike [HIK-004], logistics) Transfer 35 units of HIK-004 from S07 today - Fleece jacket sold 3.02x forecast: sales 26, forecast 8.6, ratio 3.02",
+all_large,S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Request 37 units of CYC-002 from S08 this morning - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+all_large,S08,2026-11-26,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7",
+all_large,S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+all_large,S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Transfer 16 units of SWI-003 from S03 today - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+all_large,S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+all_large,S12,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22",
+all_small,S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+all_small,S02,2026-11-24,"1 priorities today, starting with stockout
+1. (stockout [HIK-002], logistics) Request 46 units of HIK-002 from S03 this morning - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22 (about 4.7 expected)",
+all_small,S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+all_small,S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7 (about 147.5 expected)
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+all_small,S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Request 27 units of RUN-005 from S06 this morning - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+all_small,S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+all_small,S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+all_small,S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+all_small,S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+all_small,S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+all_small,S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+all_small,S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+all_small,S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Request 59 units of HIK-004 from S03 this morning - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+all_small,S02,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Request 52 units of CYC-002 from S03 this morning - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04",
+all_small,S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Transfer 26 units of FIT-003 from S02 today - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+all_small,S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+all_small,S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Request 48 units of SKI-004 from S07 this morning - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+all_small,S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+all_small,S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Request 64 units of RUN-006 from S05 this morning - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+all_small,S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+all_small,S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+all_small,S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+all_small,S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+all_small,S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+all_small,S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+all_small,S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Request 27 units of FIT-002 from S01 this morning - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+all_small,S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Request 26 units of FOO-002 from S04 this morning - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Request 33 units of SWI-001 from S04 this morning - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+all_small,S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+all_small,S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+all_small,S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+all_small,S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Transfer 24 units of CYC-002 from S08 today - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+all_small,S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+all_small,S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+all_small,S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Request 32 units of SWI-003 from S03 this morning - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+all_small,S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+all_small,S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
+tiered,S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+tiered,S02,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 35.0 missing hours - Understaffed by 35.0% today: required_hours 100.0, planned_hours 65.0, gap_pct -35.0
+2. (stockout [HIK-002], logistics) Transfer 18 units of HIK-002 from S03 today - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22",
+tiered,S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+tiered,S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+tiered,S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Transfer 18 units of RUN-005 from S06 today - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+tiered,S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+tiered,S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+tiered,S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+tiered,S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+tiered,S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered,S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+tiered,S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+tiered,S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Transfer 31 units of HIK-004 from S03 today - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+tiered,S02,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Transfer 23 units of CYC-002 from S03 today - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+tiered,S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Transfer 26 units of FIT-003 from S02 today - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+tiered,S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+tiered,S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Transfer 32 units of SKI-004 from S07 today - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+tiered,S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered,S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Transfer 31 units of RUN-006 from S05 today - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+tiered,S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+tiered,S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+tiered,S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered,S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+tiered,S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+tiered,S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+tiered,S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Transfer 18 units of FIT-002 from S01 today - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+tiered,S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Transfer 20 units of FOO-002 from S04 today - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Transfer 29 units of SWI-001 from S04 today - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+tiered,S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+tiered,S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered,S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+tiered,S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Request 37 units of CYC-002 from S08 this morning - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+tiered,S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+tiered,S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+tiered,S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Transfer 16 units of SWI-003 from S03 today - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+tiered,S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+tiered,S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
+tiered+cache,S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+tiered+cache,S02,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 35.0 missing hours - Understaffed by 35.0% today: required_hours 100.0, planned_hours 65.0, gap_pct -35.0
+2. (stockout [HIK-002], logistics) Transfer 18 units of HIK-002 from S03 today - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22",
+tiered+cache,S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+tiered+cache,S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+tiered+cache,S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Transfer 18 units of RUN-005 from S06 today - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+tiered+cache,S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+tiered+cache,S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+tiered+cache,S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+tiered+cache,S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+tiered+cache,S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache,S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+tiered+cache,S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+tiered+cache,S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Transfer 31 units of HIK-004 from S03 today - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+tiered+cache,S02,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Transfer 23 units of CYC-002 from S03 today - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+tiered+cache,S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Transfer 26 units of FIT-003 from S02 today - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+tiered+cache,S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+tiered+cache,S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Transfer 32 units of SKI-004 from S07 today - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+tiered+cache,S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache,S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Transfer 31 units of RUN-006 from S05 today - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+tiered+cache,S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+tiered+cache,S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+tiered+cache,S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache,S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+tiered+cache,S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+tiered+cache,S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+tiered+cache,S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Transfer 18 units of FIT-002 from S01 today - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+tiered+cache,S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Transfer 20 units of FOO-002 from S04 today - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Transfer 29 units of SWI-001 from S04 today - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+tiered+cache,S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+tiered+cache,S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache,S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+tiered+cache,S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Request 37 units of CYC-002 from S08 this morning - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+tiered+cache,S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+tiered+cache,S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+tiered+cache,S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Transfer 16 units of SWI-003 from S03 today - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+tiered+cache,S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+tiered+cache,S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
+tiered+cache (rerun),S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+tiered+cache (rerun),S02,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 35.0 missing hours - Understaffed by 35.0% today: required_hours 100.0, planned_hours 65.0, gap_pct -35.0
+2. (stockout [HIK-002], logistics) Transfer 18 units of HIK-002 from S03 today - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22",
+tiered+cache (rerun),S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+tiered+cache (rerun),S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+tiered+cache (rerun),S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Transfer 18 units of RUN-005 from S06 today - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+tiered+cache (rerun),S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+tiered+cache (rerun),S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+tiered+cache (rerun),S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+tiered+cache (rerun),S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+tiered+cache (rerun),S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache (rerun),S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+tiered+cache (rerun),S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+tiered+cache (rerun),S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Transfer 31 units of HIK-004 from S03 today - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+tiered+cache (rerun),S02,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Transfer 23 units of CYC-002 from S03 today - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+tiered+cache (rerun),S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Transfer 26 units of FIT-003 from S02 today - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+tiered+cache (rerun),S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+tiered+cache (rerun),S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Transfer 32 units of SKI-004 from S07 today - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+tiered+cache (rerun),S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache (rerun),S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Transfer 31 units of RUN-006 from S05 today - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+tiered+cache (rerun),S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+tiered+cache (rerun),S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+tiered+cache (rerun),S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache (rerun),S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+tiered+cache (rerun),S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+tiered+cache (rerun),S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+tiered+cache (rerun),S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Transfer 18 units of FIT-002 from S01 today - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+tiered+cache (rerun),S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Transfer 20 units of FOO-002 from S04 today - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Transfer 29 units of SWI-001 from S04 today - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+tiered+cache (rerun),S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+tiered+cache (rerun),S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+tiered+cache (rerun),S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+tiered+cache (rerun),S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Request 37 units of CYC-002 from S08 this morning - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+tiered+cache (rerun),S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+tiered+cache (rerun),S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+tiered+cache (rerun),S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Transfer 16 units of SWI-003 from S03 today - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+tiered+cache (rerun),S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+tiered+cache (rerun),S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
+cascade+cache,S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache,S02,2026-11-24,"1 priorities today, starting with stockout
+1. (stockout [HIK-002], logistics) Request 46 units of HIK-002 from S03 this morning - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22 (about 4.7 expected)",
+cascade+cache,S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+cascade+cache,S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7 (about 147.5 expected)
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+cascade+cache,S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Request 27 units of RUN-005 from S06 this morning - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache,S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+cascade+cache,S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+cascade+cache,S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+cascade+cache,S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+cascade+cache,S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache,S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+cascade+cache,S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+cascade+cache,S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Request 59 units of HIK-004 from S03 this morning - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+cascade+cache,S02,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Request 52 units of CYC-002 from S03 this morning - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04",
+cascade+cache,S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Transfer 26 units of FIT-003 from S02 today - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+cascade+cache,S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+cascade+cache,S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Request 48 units of SKI-004 from S07 this morning - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache,S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache,S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Request 64 units of RUN-006 from S05 this morning - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+cascade+cache,S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+cascade+cache,S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache,S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache,S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache,S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+cascade+cache,S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache,S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Request 27 units of FIT-002 from S01 this morning - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache,S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Request 26 units of FOO-002 from S04 this morning - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Request 33 units of SWI-001 from S04 this morning - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+cascade+cache,S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+cascade+cache,S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache,S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+cascade+cache,S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Transfer 24 units of CYC-002 from S08 today - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+cascade+cache,S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+cascade+cache,S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache,S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Request 32 units of SWI-003 from S03 this morning - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+cascade+cache,S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+cascade+cache,S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
+cascade+cache (rerun),S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache (rerun),S02,2026-11-24,"1 priorities today, starting with stockout
+1. (stockout [HIK-002], logistics) Request 46 units of HIK-002 from S03 this morning - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22 (about 4.7 expected)",
+cascade+cache (rerun),S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+cascade+cache (rerun),S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7 (about 147.5 expected)
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+cascade+cache (rerun),S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Request 27 units of RUN-005 from S06 this morning - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache (rerun),S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+cascade+cache (rerun),S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+cascade+cache (rerun),S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+cascade+cache (rerun),S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+cascade+cache (rerun),S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache (rerun),S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+cascade+cache (rerun),S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+cascade+cache (rerun),S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Request 59 units of HIK-004 from S03 this morning - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+cascade+cache (rerun),S02,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Request 52 units of CYC-002 from S03 this morning - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04",
+cascade+cache (rerun),S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Transfer 26 units of FIT-003 from S02 today - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+cascade+cache (rerun),S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+cascade+cache (rerun),S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Request 48 units of SKI-004 from S07 this morning - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache (rerun),S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache (rerun),S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Request 64 units of RUN-006 from S05 this morning - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+cascade+cache (rerun),S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+cascade+cache (rerun),S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache (rerun),S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache (rerun),S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache (rerun),S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+cascade+cache (rerun),S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache (rerun),S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Request 27 units of FIT-002 from S01 this morning - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache (rerun),S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Request 26 units of FOO-002 from S04 this morning - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Request 33 units of SWI-001 from S04 this morning - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+cascade+cache (rerun),S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+cascade+cache (rerun),S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache (rerun),S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+cascade+cache (rerun),S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Transfer 24 units of CYC-002 from S08 today - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+cascade+cache (rerun),S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+cascade+cache (rerun),S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache (rerun),S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Request 32 units of SWI-003 from S03 this morning - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+cascade+cache (rerun),S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+cascade+cache (rerun),S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
+cascade+cache+budget,S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Request 55 units of SKI-004 from S03 this morning - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache+budget,S02,2026-11-24,"1 priorities today, starting with stockout
+1. (stockout [HIK-002], logistics) Request 46 units of HIK-002 from S03 this morning - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22 (about 4.7 expected)",
+cascade+cache+budget,S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+cascade+cache+budget,S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7 (about 147.5 expected)
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+cascade+cache+budget,S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Request 27 units of RUN-005 from S06 this morning - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache+budget,S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+cascade+cache+budget,S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+cascade+cache+budget,S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+cascade+cache+budget,S09,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Request 48 units of SKI-004 from S05 this morning - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91",
+cascade+cache+budget,S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget,S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+cascade+cache+budget,S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+cascade+cache+budget,S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Request 59 units of HIK-004 from S03 this morning - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+cascade+cache+budget,S02,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Request 52 units of CYC-002 from S03 this morning - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04",
+cascade+cache+budget,S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Request 44 units of FIT-003 from S02 this morning - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+cascade+cache+budget,S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+cascade+cache+budget,S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Request 48 units of SKI-004 from S07 this morning - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache+budget,S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget,S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Request 64 units of RUN-006 from S05 this morning - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+cascade+cache+budget,S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+cascade+cache+budget,S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache+budget,S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget,S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache+budget,S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+cascade+cache+budget,S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache+budget,S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Request 27 units of FIT-002 from S01 this morning - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Request 21 units of RUN-005 from S03 this morning - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache+budget,S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Request 26 units of FOO-002 from S04 this morning - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Request 33 units of SWI-001 from S04 this morning - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+cascade+cache+budget,S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+cascade+cache+budget,S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget,S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+cascade+cache+budget,S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Transfer 24 units of CYC-002 from S08 today - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+cascade+cache+budget,S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+cascade+cache+budget,S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache+budget,S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Request 32 units of SWI-003 from S03 this morning - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+cascade+cache+budget,S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+cascade+cache+budget,S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
+cascade+cache+budget (rerun),S01,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-003], logistics) Transfer 50 units of RUN-003 from S03 today - Energy gels x4 at 0.24x forecast: sales 3, forecast 12.3, ratio 0.24
+2. (demand_spike [SKI-004], logistics) Transfer 32 units of SKI-004 from S03 today - Beanie sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache+budget (rerun),S02,2026-11-24,"1 priorities today, starting with stockout
+1. (stockout [HIK-002], logistics) Request 46 units of HIK-002 from S03 this morning - Packable rain jacket at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22 (about 4.7 expected)",
+cascade+cache+budget (rerun),S03,2026-11-24,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 31.1% today: required_hours 103.0, planned_hours 71.0, gap_pct -31.1
+2. (promo_underperform [CYC-003], sport_leader) Check shelf price and end-cap placement of CYC-003 before opening - Promo on Inner tube 700c not working: realised_uplift 0.96, expected_uplift 1.6
+3. (demand_spike [FIT-003], logistics) Resistance bands above forecast - Resistance bands above forecast: sales 8, forecast 6.4",
+cascade+cache+budget (rerun),S04,2026-11-24,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 24.7% today: required_hours 85.0, planned_hours 64.0, gap_pct -24.7 (about 147.5 expected)
+2. (low_stock [SKI-003], sport_leader) Transfer 32 units of SKI-003 from S03 today - Thermal base layer under 1.5 days of cover: closing_stock 9, daily_forecast 7.8, days_of_cover 1.2",
+cascade+cache+budget (rerun),S05,2026-11-24,"4 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 32.0 missing hours - Understaffed by 36.0% today: required_hours 89.0, planned_hours 57.0, gap_pct -36.0
+2. (stockout [RUN-005], logistics) Request 27 units of RUN-005 from S06 this morning - Reflective running vest at 0.23x forecast: sales 1, forecast 4.4, ratio 0.23
+3. (promo_underperform [HIK-004], sport_leader) Check shelf price and end-cap placement of HIK-004 before opening - Promo on Fleece jacket not working: realised_uplift 1.13, expected_uplift 1.6
+4. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache+budget (rerun),S06,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [RUN-001], logistics) Transfer 27 units of RUN-001 from S07 today - Road running shoes at 0.3x forecast: sales 2, forecast 6.7, ratio 0.3
+2. (low_stock [CYC-003], sport_leader) Transfer 29 units of CYC-003 from S05 today - Inner tube 700c under 1.5 days of cover: closing_stock 9, daily_forecast 7.2, days_of_cover 1.2",
+cascade+cache+budget (rerun),S07,2026-11-24,"2 priorities today, starting with stockout
+1. (stockout [FIT-001], logistics) Transfer 24 units of FIT-001 from S05 today - Yoga mat at 0.17x forecast: sales 1, forecast 5.8, ratio 0.17
+2. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 28.4% today: required_hours 81.0, planned_hours 58.0, gap_pct -28.4",
+cascade+cache+budget (rerun),S08,2026-11-24,"1 priorities today, starting with other
+1. (other, store_manager) Run the standard opening checklist - No issue crossed an alert threshold",
+cascade+cache+budget (rerun),S09,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SKI-003], logistics) Transfer 22 units of SKI-003 from S05 today - Thermal base layer at 0.18x forecast: sales 1, forecast 5.5, ratio 0.18
+2. (demand_spike [SKI-004], logistics) Transfer 22 units of SKI-004 from S05 today - Beanie sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+3. (promo_underperform [BAS-001], sport_leader) Check shelf price and end-cap placement of BAS-001 before opening - Promo on Basketball not working: realised_uplift 1.12, expected_uplift 1.4",
+cascade+cache+budget (rerun),S10,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [SWI-001], logistics) Transfer 16 units of SWI-001 from S03 today - Swim goggles at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (staff_shortage, store_manager) Call in part-timers to cover 20.0 missing hours - Understaffed by 26.3% today: required_hours 76.0, planned_hours 56.0, gap_pct -26.3
+3. (promo_underperform [CYC-004], sport_leader) Check shelf price and end-cap placement of CYC-004 before opening - Promo on Winter cycling gloves not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget (rerun),S11,2026-11-24,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 16 units of TEN-001 from S07 today - Tennis balls x3 at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+2. (promo_underperform [FIT-003], sport_leader) Check shelf price and end-cap placement of FIT-003 before opening - Promo on Resistance bands not working: realised_uplift 1.0, expected_uplift 1.6
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -11.5",
+cascade+cache+budget (rerun),S12,2026-11-24,"2 priorities today, starting with promo underperform
+1. (promo_underperform [FIT-001], sport_leader) Check shelf price and end-cap placement of FIT-001 before opening - Promo on Yoga mat not working: realised_uplift 0.89, expected_uplift 1.6
+2. (demand_spike [CYC-001], logistics) City bike above forecast - City bike above forecast: sales 1, forecast 0.7",
+cascade+cache+budget (rerun),S01,2026-11-25,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 25.0 missing hours - Understaffed by 25.5% today: required_hours 98.0, planned_hours 73.0, gap_pct -25.5
+2. (demand_spike [HIK-004], logistics) Request 59 units of HIK-004 from S03 this morning - Fleece jacket sold 3.03x forecast: sales 23, forecast 7.6, ratio 3.03
+3. (local_event, sport_leader) High-impact running event tomorrow (Lille half-marathon, 2026-11-26) - High-impact running event tomorrow (Lille half-marathon, 2026-11-26)",
+cascade+cache+budget (rerun),S02,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 26.7% today: required_hours 116.0, planned_hours 85.0, gap_pct -26.7
+2. (demand_spike [CYC-002], logistics) Request 52 units of CYC-002 from S03 this morning - Bike light set sold 3.04x forecast: sales 17, forecast 5.6, ratio 3.04",
+cascade+cache+budget (rerun),S03,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [TEN-001], logistics) Transfer 26 units of TEN-001 from S02 today - Tennis balls x3 at 0.31x forecast: sales 2, forecast 6.4, ratio 0.31
+2. (low_stock [FIT-003], sport_leader) Transfer 26 units of FIT-003 from S02 today - Resistance bands under 1.5 days of cover: closing_stock 8, daily_forecast 6.4, days_of_cover 1.2
+3. (demand_spike [FOO-003], logistics) Shin guards above forecast - Shin guards above forecast: sales 7, forecast 5.1",
+cascade+cache+budget (rerun),S04,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 35 units of CYC-003 from S03 today - Inner tube 700c at 0.23x forecast: sales 2, forecast 8.6, ratio 0.23
+2. (low_stock [RUN-001], sport_leader) Transfer 24 units of RUN-001 from S03 today - Road running shoes under 1.5 days of cover: closing_stock 7, daily_forecast 5.8, days_of_cover 1.2
+3. (demand_spike [CAM-003], logistics) Head torch above forecast - Head torch above forecast: sales 4, forecast 2.9",
+cascade+cache+budget (rerun),S05,2026-11-25,"3 priorities today, starting with stockout
+1. (stockout [SKI-004], logistics) Request 48 units of SKI-004 from S07 this morning - Beanie sold out: closing_stock 0, daily_forecast 7.8, days_of_cover 0.0
+2. (promo_underperform [FIT-004], sport_leader) Check shelf price and end-cap placement of FIT-004 before opening - Promo on Protein bars x12 not working: realised_uplift 0.96, expected_uplift 1.6
+3. (promo_underperform [CAM-002], sport_leader) Check shelf price and end-cap placement of CAM-002 before opening - Promo on Sleeping bag not working: realised_uplift 1.0, expected_uplift 1.4",
+cascade+cache+budget (rerun),S06,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 35.2% today: required_hours 88.0, planned_hours 57.0, gap_pct -35.2
+2. (promo_underperform [CYC-002], sport_leader) Check shelf price and end-cap placement of CYC-002 before opening - Promo on Bike light set not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget (rerun),S07,2026-11-25,"2 priorities today, starting with stockout
+1. (stockout [FOO-001], logistics) Transfer 20 units of FOO-001 from S08 today - Football size 5 at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (low_stock [RUN-006], sport_leader) Request 64 units of RUN-006 from S05 this morning - Running socks x2 under 1.5 days of cover: closing_stock 9, daily_forecast 7.7, days_of_cover 1.2",
+cascade+cache+budget (rerun),S08,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 21.0 missing hours - Understaffed by 26.9% today: required_hours 78.0, planned_hours 57.0, gap_pct -26.9",
+cascade+cache+budget (rerun),S09,2026-11-25,"1 priorities today, starting with demand spike
+1. (demand_spike [CYC-003], logistics) Transfer 32 units of CYC-003 from S05 today - Inner tube 700c sold 3.04x forecast: sales 24, forecast 7.9, ratio 3.04",
+cascade+cache+budget (rerun),S10,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 34.0 missing hours - Understaffed by 39.1% today: required_hours 87.0, planned_hours 53.0, gap_pct -39.1
+2. (promo_underperform [FOO-001], sport_leader) Check shelf price and end-cap placement of FOO-001 before opening - Promo on Football size 5 not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget (rerun),S11,2026-11-25,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 34.1% today: required_hours 85.0, planned_hours 56.0, gap_pct -34.1
+2. (promo_underperform [SKI-004], sport_leader) Check shelf price and end-cap placement of SKI-004 before opening - Promo on Beanie not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache+budget (rerun),S12,2026-11-25,"1 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 32.9% today: required_hours 82.0, planned_hours 55.0, gap_pct -32.9",
+cascade+cache+budget (rerun),S01,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 27.0 missing hours - Understaffed by 31.0% today: required_hours 87.0, planned_hours 60.0, gap_pct -31.0
+2. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache+budget (rerun),S02,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [FIT-002], logistics) Request 27 units of FIT-002 from S01 this morning - Dumbbells 2x5kg at 0.23x forecast: sales 1, forecast 4.3, ratio 0.23
+2. (demand_spike [RUN-005], logistics) Transfer 21 units of RUN-005 from S03 today - Reflective running vest sold 3.05x forecast: sales 18, forecast 5.9, ratio 3.05
+3. (local_event, sport_leader) High-impact running event today (Lille half-marathon, 2026-11-26) - High-impact running event today (Lille half-marathon, 2026-11-26)",
+cascade+cache+budget (rerun),S03,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [FOO-002], logistics) Request 26 units of FOO-002 from S04 this morning - Football boots at 0.21x forecast: sales 1, forecast 4.8, ratio 0.21
+2. (demand_spike [SWI-001], logistics) Request 33 units of SWI-001 from S04 this morning - Swim goggles sold 3.06x forecast: sales 22, forecast 7.2, ratio 3.06",
+cascade+cache+budget (rerun),S04,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 31.0 missing hours - Understaffed by 34.8% today: required_hours 89.0, planned_hours 58.0, gap_pct -34.8
+2. (demand_spike [RUN-004], logistics) Transfer 18 units of RUN-004 from S03 today - Running tights sold 2.98x forecast: sales 17, forecast 5.7, ratio 2.98",
+cascade+cache+budget (rerun),S05,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [HIK-003], logistics) Request 28 units of HIK-003 from S06 this morning - Hiking boots sold out: closing_stock 0, daily_forecast 4.1, days_of_cover 0.0
+2. (promo_underperform [FIT-002], sport_leader) Check shelf price and end-cap placement of FIT-002 before opening - Promo on Dumbbells 2x5kg not working: realised_uplift 1.0, expected_uplift 1.6",
+cascade+cache+budget (rerun),S06,2026-11-26,"2 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 23.0 missing hours - Understaffed by 29.5% today: required_hours 78.0, planned_hours 55.0, gap_pct -29.5
+2. (low_stock [HIK-004], sport_leader) Transfer 35 units of HIK-004 from S07 today - Fleece jacket under 1.5 days of cover: closing_stock 10, daily_forecast 8.6, days_of_cover 1.2",
+cascade+cache+budget (rerun),S07,2026-11-26,"2 priorities today, starting with stockout
+1. (stockout [CYC-002], logistics) Transfer 24 units of CYC-002 from S08 today - Bike light set at 0.33x forecast: sales 2, forecast 6.0, ratio 0.33
+2. (demand_spike [FIT-004], logistics) Transfer 24 units of FIT-004 from S08 today - Protein bars x12 sold 3.0x forecast: sales 18, forecast 6.0, ratio 3.0",
+cascade+cache+budget (rerun),S08,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 29.0 missing hours - Understaffed by 39.7% today: required_hours 73.0, planned_hours 44.0, gap_pct -39.7
+2. (promo_underperform [TEN-001], sport_leader) Check shelf price and end-cap placement of TEN-001 before opening - Promo on Tennis balls x3 not working: realised_uplift 0.89, expected_uplift 1.6
+3. (demand_spike [CYC-004], logistics) Winter cycling gloves above forecast - Winter cycling gloves above forecast: sales 2, forecast 1.6",
+cascade+cache+budget (rerun),S09,2026-11-26,"2 priorities today, starting with demand spike
+1. (demand_spike [SWI-001], logistics) Transfer 22 units of SWI-001 from S11 today - Swim goggles sold 2.91x forecast: sales 16, forecast 5.5, ratio 2.91
+2. (promo_underperform [FOO-003], sport_leader) Check shelf price and end-cap placement of FOO-003 before opening - Promo on Shin guards not working: realised_uplift 0.91, expected_uplift 1.6",
+cascade+cache+budget (rerun),S10,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 33.3% today: required_hours 78.0, planned_hours 52.0, gap_pct -33.3
+2. (stockout [SWI-003], logistics) Request 32 units of SWI-003 from S03 this morning - Swim cap at 0.25x forecast: sales 1, forecast 4.0, ratio 0.25
+3. (local_event, sport_leader) High-impact football event tomorrow (Nantes derby football match, 2026-11-27) - High-impact football event tomorrow (Nantes derby football match, 2026-11-27)",
+cascade+cache+budget (rerun),S11,2026-11-26,"3 priorities today, starting with stockout
+1. (stockout [CYC-003], logistics) Transfer 36 units of CYC-003 from S07 today - Inner tube 700c at 0.22x forecast: sales 2, forecast 9.0, ratio 0.22
+2. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 28.3% today: required_hours 92.0, planned_hours 66.0, gap_pct -28.3
+3. (weather_shift, sport_leader) Cold snap: winter gear to the entrance - Cold snap: winter gear to the entrance: temp_c 1.0, rain_mm 0.0, temp_change_c -10.3",
+cascade+cache+budget (rerun),S12,2026-11-26,"3 priorities today, starting with staff shortage
+1. (staff_shortage, store_manager) Call in part-timers to cover 26.0 missing hours - Understaffed by 34.7% today: required_hours 75.0, planned_hours 49.0, gap_pct -34.7
+2. (stockout [CYC-002], logistics) Transfer 18 units of CYC-002 from S03 today - Bike light set at 0.22x forecast: sales 1, forecast 4.5, ratio 0.22
+3. (demand_spike [RUN-006], logistics) Running socks x2 above forecast - Running socks x2 above forecast: sales 9, forecast 7.2",
