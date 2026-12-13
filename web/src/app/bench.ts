@@ -12,7 +12,7 @@ import { Bench, errorText } from './api';
     .lead { margin: 0.6rem 0 0.4rem; font-size: 1.15rem; max-width: 62ch; }
     .track { width: 22%; min-width: 6rem; vertical-align: middle; }
     .tag { font-size: 0.8rem; font-weight: 650; color: var(--pitch); border: 1px solid var(--pitch); border-radius: 3px; padding: 0 0.35em; margin-left: 0.4rem; white-space: nowrap; }
-    .tag.pick { background: var(--hivis); }
+    .tag.pick { background: var(--pitch); color: #fff; }   /* yellow is kept for priority 1 */
     small { color: var(--ink-2); }
   `,
 })

@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, PercentPipe } from '@angular/common';
 import { httpResource } from '@angular/common/http';
 import { Component, computed, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,7 @@ import { Session } from './session';
 /** What a store reads in the morning: the published brief, next to the store's own numbers. */
 @Component({
   selector: 'app-brief',
-  imports: [FormsModule, RouterLink, DatePipe, DecimalPipe],
+  imports: [FormsModule, RouterLink, DatePipe, DecimalPipe, PercentPipe],
   templateUrl: './brief.html',
   styleUrl: './brief.css',
 })
@@ -41,6 +41,12 @@ export class BriefPage {
 
   protected go(q: { store?: string; date?: string }): void {
     if (q.store || q.date) this.router.navigate([], { queryParams: q, queryParamsHandling: 'merge' });
+  }
+
+  /** A product code from the brief, named from the store's own tables when one of them lists it. */
+  protected productName(sku: string): string {
+    const d = this.dataV();
+    return [...(d?.sales_vs_forecast ?? []), ...(d?.low_stock ?? []), ...(d?.promos ?? [])].find((r) => r.sku === sku)?.name ?? '';
   }
 
   /** The neighbour able to send the most units of a product that is running out. */

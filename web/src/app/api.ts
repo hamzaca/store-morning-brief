@@ -95,5 +95,5 @@ export function errorText(e: unknown): string {
   const d = e instanceof HttpErrorResponse ? e.error?.detail : null;
   if (typeof d === 'string') return d;
   if (Array.isArray(d)) return d.map((x) => x.msg).join('. ');
-  return 'The brief service did not answer. Check that "storebrief serve" is running, then try again.';
+  return 'The brief service did not answer. Try again in a moment; if it keeps failing, tell your admin.';
 }

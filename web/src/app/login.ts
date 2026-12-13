@@ -14,7 +14,7 @@ import { Session } from './session';
       <form (ngSubmit)="signIn()">
         <label>User name <input name="username" [(ngModel)]="username" autocomplete="username" required autofocus /></label>
         <label>Password <input name="password" type="password" [(ngModel)]="password" autocomplete="current-password" required /></label>
-        <button class="btn" type="submit" [disabled]="busy() || !username() || !password()">Sign in</button>
+        <button class="btn" type="submit" [disabled]="busy()">Sign in</button>
         <p class="problem" role="alert">{{ problem() }}</p>
       </form>
       <p class="sub hint">No account yet? An admin creates one with <code>storebrief add-user</code>.</p>
@@ -38,6 +38,10 @@ export class LoginPage {
   protected readonly problem = signal('');
 
   protected async signIn(): Promise<void> {
+    if (!this.username().trim() || !this.password()) {
+      this.problem.set('Enter your user name and password.');
+      return;
+    }
     this.busy.set(true);
     this.problem.set('');
     try {

@@ -6,9 +6,9 @@
   .desk { grid-template-columns: 19rem minmax(0, 1fr); gap: 3rem; align-items: start; }
   nav { position: sticky; top: 1rem; }
 }
-.stores a { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; min-height: 44px; border-bottom: 1px solid var(--line); border-left: 4px solid transparent; color: var(--ink); text-decoration: none; }
+.stores a { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.6rem 0.75rem; min-height: 44px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
 .stores a:hover { background: #e7eee9; }
-.stores a.on { background: var(--paper); border-left-color: var(--pitch); font-weight: 650; }
+.stores a.on { background: var(--paper); font-weight: 650; box-shadow: inset 0 -3px var(--pitch); }   /* same underline as the top nav */
 
 .title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; }
 .generate { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1rem; margin: 1.25rem 0 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
@@ -23,7 +23,9 @@ li:first-child .jersey { background: var(--hivis); color: var(--pitch); }
 .trio { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.8rem; }
 .tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .commit { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
-.message { min-height: 1.5rem; margin-top: 0.75rem; font-weight: 600; color: var(--good); }
+.unsaved { color: var(--warn); font-weight: 650; font-size: 0.875rem; }
+#editing:focus { outline: none; }
+.message { min-height: 1.5rem; margin-top: 0.5rem; font-weight: 600; color: var(--good); }
 .message.bad { color: var(--critical); }
 .link { font: inherit; color: var(--pitch); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
 .behind { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }

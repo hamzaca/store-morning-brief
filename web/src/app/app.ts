@@ -11,8 +11,8 @@ import { Session } from './session';
         <a class="brand" routerLink="/">Store Morning Brief</a>
         @if (u.role === 'admin') {
           <nav aria-label="Main">
-            <a routerLink="/admin" routerLinkActive="on" ariaCurrentWhenActive="page">Manage briefs</a>
-            <a routerLink="/" routerLinkActive="on" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="pathOnly">Store view</a>
+            <a routerLink="/admin" queryParamsHandling="preserve" routerLinkActive="on" ariaCurrentWhenActive="page">Manage briefs</a>
+            <a routerLink="/" queryParamsHandling="preserve" routerLinkActive="on" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="pathOnly">Store view</a>
             <a routerLink="/bench" routerLinkActive="on" ariaCurrentWhenActive="page">Benchmark</a>
           </nav>
         }
@@ -32,7 +32,7 @@ export class App {
   protected readonly pathOnly = { paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' } as const;
 
   protected async signOut(): Promise<void> {
-    await this.session.logout();
-    this.router.navigateByUrl('/login');
+    // leave first: an unsaved draft may ask to stay
+    if (await this.router.navigateByUrl('/login')) await this.session.logout();
   }
 }

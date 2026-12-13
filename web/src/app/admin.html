@@ -42,12 +42,19 @@
         </div>
       } @else {
         <header class="title">
-          <h2 id="editing">{{ storeName() }}</h2>
+          <h2 id="editing" tabindex="-1">{{ storeName() }}</h2>
           <span [class]="'chip ' + status(saved())">{{ statusText(saved()) }}</span>
+          @if (dirty()) { <span class="unsaved">Unsaved changes</span> }
           @if (saved(); as s) {
             <span class="sub">Last saved by {{ s.updated_by }}, {{ s.updated_at | date: 'd MMMM, HH:mm' }}</span>
+            <a routerLink="/" [queryParams]="{ store: store(), date: day() }">See it as the store does</a>
           }
         </header>
+        <p class="message" [class.bad]="message()?.bad" role="status">{{ message()?.text }}
+          @if (message()?.saved && next(); as n) {
+            <a routerLink="." [queryParams]="{ store: n.store_id }" queryParamsHandling="merge">Next store without a published brief: {{ n.name }}</a>
+          }
+        </p>
 
         <div class="generate">
           <label>Model routing
@@ -100,8 +107,8 @@
                       </label>
                     </div>
                     <div class="tools">
-                      <button class="btn quiet small" type="button" (click)="move(i, -1)" [disabled]="i === 0">Move up</button>
-                      <button class="btn quiet small" type="button" (click)="move(i, 1)" [disabled]="last">Move down</button>
+                      <button class="btn quiet small" type="button" data-move="-1" (click)="move(i, -1)" [disabled]="i === 0">Move up</button>
+                      <button class="btn quiet small" type="button" data-move="1" (click)="move(i, 1)" [disabled]="last">Move down</button>
                       <button class="btn quiet small" type="button" (click)="remove(i)" [disabled]="d.actions.length === 1">Remove</button>
                     </div>
                   </fieldset>
@@ -112,7 +119,9 @@
             @if (d.actions.length >= max) { <span class="sub"> A brief holds {{ max }} actions at most.</span> }
 
             <div class="commit">
-              <button class="btn" type="submit" [disabled]="!valid() || !!busy()">Publish</button>
+              <button class="btn" type="submit" [disabled]="!valid() || !!busy()">
+                {{ saved()?.published ? 'Update the published brief' : 'Publish' }}
+              </button>
               <button class="btn quiet" type="button" (click)="save(false)" [disabled]="!valid() || !!busy()">
                 {{ saved()?.published ? 'Unpublish' : 'Save draft' }}
               </button>
@@ -132,8 +141,6 @@
             <button class="btn" type="button" (click)="current.reload()">Try again</button>
           </div>
         }
-
-        <p class="message" [class.bad]="message()?.bad" role="status">{{ message()?.text }}</p>
 
         @if (saved()?.run; as run) {
           <details class="behind">
