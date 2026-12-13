@@ -4,7 +4,7 @@ import { Component, ElementRef, HostListener, afterNextRender, computed, effect,
 import { FormsModule } from '@angular/forms';
 import { CanDeactivateFn, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { Action, Brief, Meta, StoreRow, StoredBrief, errorText, isMissing, label } from './api';
+import { Action, Brief, Meta, StoreRow, StoredBrief, errorText, isConflict, isMissing, label } from './api';
 import { RunPanel } from './run-panel';
 
 const OWNERS = ['store_manager', 'sport_leader', 'logistics', 'cashier_team'];   // the owners the writer agent may name
@@ -62,10 +62,11 @@ export class AdminPage {
     return !!d && !!d.headline.trim() && d.actions.length > 0 && d.actions.every((a) => a.action.trim() && a.why.trim());
   });
 
-  protected readonly routing = signal('tiered');
+  /** Starts on the routing set as default on the Models page. */
+  protected readonly routing = linkedSignal(() => this.metaV()?.default_routing ?? 'tiered');
   protected readonly busy = signal<'' | 'generate' | 'save'>('');
   /** Feedback on the last action. It belongs to one store-day, so it clears when the selection changes. */
-  protected readonly message = linkedSignal<{ text: string; bad?: boolean; saved?: boolean } | null>(() => {
+  protected readonly message = linkedSignal<{ text: string; bad?: boolean; saved?: boolean; conflict?: boolean } | null>(() => {
     this.store();
     this.day();
     return null;
@@ -162,8 +163,24 @@ export class AdminPage {
   protected save(published: boolean): Promise<void> {
     if (!published && this.saved()?.published
         && !confirm(`Unpublish? ${this.storeName()} will no longer see this brief.`)) return Promise.resolve();
-    return this.send('save', this.http.put<StoredBrief>(this.url(), { brief: this.numbered(), published }),
+    // updated_at says which version this text was written over: the server refuses the save if it is no longer the latest
+    return this.send('save', this.http.put<StoredBrief>(this.url(), { brief: this.numbered(), published, updated_at: this.saved()?.updated_at ?? null }),
       published ? 'Published. The store can read it now.' : 'Saved as a draft. The store cannot read it.');
+  }
+
+  /** After a refused save: keep this text and put it over the other person's version, as a draft to review. */
+  protected async overwrite(): Promise<void> {
+    if (!confirm('Replace the other version with your text? It is saved as a draft, so you can review it before publishing.')) return;
+    const latest = await firstValueFrom(this.http.get<StoredBrief>(this.url())).catch(() => null);
+    await this.send('save', this.http.put<StoredBrief>(this.url(), { brief: this.numbered(), published: false, updated_at: latest?.updated_at ?? null }),
+      'Your text replaced the other version. It is a draft: review it, then publish.');
+  }
+
+  /** After a refused save: drop this text and show what the other person saved. */
+  protected loadTheirs(): void {
+    this.message.set(null);
+    this.current.reload();
+    this.list.reload();
   }
 
   /** Priority is the position in the list: added and moved actions would otherwise keep a stale (or 0) number. */
@@ -180,7 +197,7 @@ export class AdminPage {
       this.list.reload();
       this.message.set({ text: done, saved: kind === 'save' });
     } catch (e) {
-      this.message.set({ text: errorText(e), bad: true });
+      this.message.set({ text: errorText(e), bad: true, conflict: isConflict(e) });
     } finally {
       this.busy.set('');
       this.focusTitle();   // the button that was pressed was disabled while busy, so focus had fallen to the page

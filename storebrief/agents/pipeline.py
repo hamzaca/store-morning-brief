@@ -127,8 +127,9 @@ class BriefPipeline:
         self.budget_usd = budget_usd
         self.shared_prefix = shared_prefix
 
-    def run(self, store_id: str, brief_date: str) -> BriefRun:
-        tracker = CostTracker(budget_usd=self.budget_usd)
+    def run(self, store_id: str, brief_date: str, tracker: CostTracker | None = None) -> BriefRun:
+        # a caller that passes its own tracker still holds the calls made if the run raises half-way
+        tracker = tracker or CostTracker(budget_usd=self.budget_usd)
         evidence: list[Any] = []
         env = AgentEnv(self.client, self.router, tracker, self.tools, evidence, self.shared_prefix)
         raw = self.tools.tools

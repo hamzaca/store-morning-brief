@@ -1,0 +1,156 @@
+<h1>Models</h1>
+<p class="sub lead">Choose which model each agent runs on, and what a brief may cost. Your choices apply to the next brief generated in this app.</p>
+
+@if (models.error(); as e) {
+  <div class="state error" role="alert">
+    <p>{{ errorText(e) }}</p>
+    <button class="btn" type="button" (click)="models.reload()">Try again</button>
+  </div>
+} @else if (view(); as m) {
+  @if (m.problem) {
+    <p class="note" role="alert">A model chosen earlier is no longer in the catalogue ({{ m.problem }}). The profile defaults are in use until you save a new choice.</p>
+  }
+  <p class="sub">
+    {{ m.endpoint ? 'Profile ' + m.profile + ': models are served by ' + m.endpoint + '.' : 'Profile ' + m.profile + ': no model endpoint is configured, so the built-in simulator answers.' }}
+    The command line and the benchmark keep reading <code>config/models.yaml</code>.
+  </p>
+
+  @if (draft(); as d) {
+    <form (ngSubmit)="save()">
+      <h2>Model of each tier</h2>
+      <p class="sub">Agents ask for a tier, not for a model: small for narrow, well-scoped work, large for investigation and writing.</p>
+      <div class="tiers">
+        @for (t of tiers; track t) {
+          @let now = resolved(m, d, t);
+          <fieldset>
+            <legend>{{ label(t) }} tier</legend>
+            <label>Model
+              <select [ngModel]="choice(d, t)" (ngModelChange)="choose(m, t, $event)" [ngModelOptions]="alone">
+                <option value="">Profile default: {{ m.defaults[t].model }}</option>
+                @for (c of m.catalogue; track c.alias) {
+                  <option [value]="c.alias">{{ c.model }} ({{ c.alias }}, {{ c.provider }})</option>
+                }
+                <option [value]="custom">Another model on {{ m.defaults[t].provider }}</option>
+              </select>
+            </label>
+            @if (d.tiers[t]; as chosen) {
+              @if (chosen.alias === null) {
+                <label>Model name, as the provider spells it
+                  <input [ngModel]="chosen.model" (ngModelChange)="patchTier(t, { model: $event })" [ngModelOptions]="alone" maxlength="120" required />
+                </label>
+                <div class="prices">
+                  <label>Input, $ per 1M
+                    <input type="number" min="0" step="any" [ngModel]="chosen.input" (ngModelChange)="patchTier(t, { input: $event ?? 0 })" [ngModelOptions]="alone" />
+                  </label>
+                  <label>Output, $ per 1M
+                    <input type="number" min="0" step="any" [ngModel]="chosen.output" (ngModelChange)="patchTier(t, { output: $event ?? 0 })" [ngModelOptions]="alone" />
+                  </label>
+                  <label>Cached input
+                    <input type="number" min="0" step="any" [ngModel]="chosen.cached_input" (ngModelChange)="patchTier(t, { cached_input: $event })" [ngModelOptions]="alone" placeholder="Same as input" />
+                  </label>
+                </div>
+              }
+            }
+            <p class="sub">
+              @if (now.input || now.output) {
+                {{ now.input | currency: 'USD' : 'symbol' : '1.2-3' }} in, {{ now.output | currency: 'USD' : 'symbol' : '1.2-3' }} out per 1M tokens.
+              } @else {
+                No price set: calls on this model count as $0.
+              }
+            </p>
+          </fieldset>
+        }
+      </div>
+
+      <h2>Routing</h2>
+      <p class="sub">Which tier each agent gets. This is the routing preselected when you generate a brief.</p>
+      <label class="routing">Default routing
+        <select [ngModel]="d.routing" (ngModelChange)="patch({ routing: $event })" [ngModelOptions]="alone">
+          @for (r of keys(m.routings); track r) { <option [value]="r">{{ label(r) }}</option> }
+        </select>
+      </label>
+      <p class="sub" style="margin-top: 0.5rem">{{ help[d.routing] }}</p>
+      <table>
+        <caption>The model each agent runs on</caption>
+        <thead>
+          <tr><th scope="col">Agent</th><th scope="col">Tier</th><th scope="col">Model</th></tr>
+        </thead>
+        <tbody>
+          @for (role of m.roles; track role) {
+            @let tier = tierOf(m, d, role);
+            <tr>
+              <th scope="row">{{ label(role) }}</th>
+              <td>
+                @if (d.routing === 'custom') {
+                  <select [attr.aria-label]="'Tier of the ' + role + ' agent'" [ngModel]="tier" (ngModelChange)="setRole(role, $event)" [ngModelOptions]="alone">
+                    @for (t of tiers; track t) { <option [value]="t">{{ label(t) }}</option> }
+                  </select>
+                } @else {
+                  {{ label(tier) }}{{ d.routing === 'cascade' ? ', then large if needed' : '' }}
+                }
+              </td>
+              <td>{{ resolved(m, d, tier).model }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <h2>Limits</h2>
+      <div class="limits">
+        <label>Budget per brief, in dollars
+          <input type="number" min="0" step="any" [ngModel]="d.budget_usd" (ngModelChange)="patch({ budget_usd: $event || null })" [ngModelOptions]="alone" placeholder="No limit" />
+        </label>
+        <label>Investigations per brief, at most
+          <input type="number" min="0" max="5" step="1" [ngModel]="d.max_investigations" (ngModelChange)="patch({ max_investigations: $event ?? 0 })" [ngModelOptions]="alone" required />
+        </label>
+      </div>
+      <p class="sub">As a brief uses up its budget, investigations are capped at half, large calls drop to the small tier at 80%, and the critic is skipped at 90%.</p>
+      <label class="check"><input type="checkbox" [ngModel]="d.critic" (ngModelChange)="patch({ critic: $event })" [ngModelOptions]="alone" />
+        A critic agent reviews each draft, and the writer revises it when rejected</label>
+      <label class="check"><input type="checkbox" [ngModel]="d.cache" (ngModelChange)="patch({ cache: $event })" [ngModelOptions]="alone" />
+        Reuse answers: the same question to the same model within 24 hours is not paid for twice</label>
+
+      <div class="commit">
+        <button class="btn" type="submit" [disabled]="!dirty() || !!busy()">Save</button>
+        <button class="btn quiet" type="button" (click)="reset()" [disabled]="!dirty() || !!busy()">Discard changes</button>
+        <button class="btn quiet" type="button" (click)="check()" [disabled]="dirty() || !!busy()">Test the models</button>
+        @if (dirty()) { <span class="unsaved">Unsaved changes. Save them to test the models.</span> }
+      </div>
+      <p class="message" [class.bad]="message()?.bad" role="status">{{ message()?.text }}</p>
+    </form>
+
+    @if (busy() === 'check') {
+      <p class="state loading" role="status">Asking each tier for one small JSON answer</p>
+    } @else if (checked(); as rows) {
+      <table>
+        <caption>Test of the saved models: one small call per tier</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tier</th><th scope="col">Model</th><th scope="col">Result</th>
+            <th scope="col" class="n">Time</th><th scope="col" class="n">Tokens</th><th scope="col" class="n">Cost</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of rows; track r.tier) {
+            <tr>
+              <th scope="row">{{ label(r.tier) }}</th>
+              <td>{{ r.model }} <span class="sub">{{ r.provider }}</span></td>
+              <td>
+                <span [class]="'chip ' + (r.ok ? 'published' : 'failed')">{{ r.ok ? 'Valid JSON' : r.error ? 'No answer' : 'Invalid JSON' }}</span>
+                @if (r.same_as_above) { <span class="sub">same model as above</span> }
+                @if (r.adapted?.length) { <span class="sub">adapted: {{ r.adapted!.join(', ') }}</span> }
+                @if (r.error) { <p class="failed">{{ r.error }}</p> }
+                @else if (!r.ok) { <p class="failed">It replied: {{ r.reply }} {{ r.note }}</p> }
+              </td>
+              <td class="n">{{ r.seconds | number: '1.1-1' }} s</td>
+              <td class="n">@if (!r.error) { {{ r.input_tokens | number }} in, {{ r.output_tokens | number }} out }</td>
+              <td class="n">@if (!r.error) { {{ r.cost_usd | currency: 'USD' : 'symbol' : '1.6-6' }} }</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  }
+} @else {
+  <p class="state loading" role="status">Loading the models</p>
+}

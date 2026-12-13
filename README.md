@@ -38,7 +38,7 @@ storebrief gen-data                                    # data\retail.db
 storebrief brief --store S03 --date 2026-11-25 --trace # one brief, every agent step and tool call
 storebrief bench                                       # full matrix -> runs\<timestamp>\report.html
 storebrief serve                                       # web app, see "Web app" below
-pytest                                                 # 34 tests
+pytest                                                 # 44 tests
 ```
 
 (macOS/Linux: `python -m venv .venv && source .venv/bin/activate`, same commands.)
@@ -49,7 +49,7 @@ Two kinds of users:
 
 | Role | Sees | Can do |
 |---|---|---|
-| **admin** | every store, the agents' trace and cost, the benchmark | for any store and day: generate the brief with the agents, edit it (headline, actions, order), publish or unpublish it |
+| **admin** | every store, the agents' trace and cost, the benchmark, the usage, the activity log | for any store and day: generate the brief with the agents, edit it (headline, actions, order), publish or unpublish it; choose the models |
 | **manager** | their own store only | read the published brief and the store's numbers (sales against forecast, low stock, promotions, staffing, weather, events) |
 
 The rules are enforced by the API, not only hidden in the screens: a manager asking for another store, a draft, or an admin endpoint gets a 403 or 404.
@@ -64,7 +64,23 @@ storebrief serve                                       # http://127.0.0.1:8000 (
 
 To work on the front end, run `storebrief serve` in one terminal and `npm start` in `web/` in another, then open http://localhost:4200 (it proxies `/api` to port 8000).
 
-Users, sessions and briefs live in `data/app.db`. Passwords are stored as scrypt hashes, sessions as an HttpOnly cookie valid for 12 hours. The server listens on localhost only and has no TLS: put it behind a reverse proxy with HTTPS before exposing it. The API is documented at `/api/docs`.
+The admin also has three pages about the system itself:
+
+| Page | What it shows | What it changes |
+|---|---|---|
+| **Usage** | Every model call made for the app, for a period: cost, briefs generated, calls, tokens in and out, cache hits, in total and per store, model, agent, user and day | nothing |
+| **Models** | The model behind the small and the large tier, with prices; the tier of each agent; the limits of a brief | the model of each tier (one from `config/models.yaml`, or another model of the same provider with its prices), the default routing, a `custom` routing (the tier of each agent), the budget per brief, the critic, the cache. "Test the models" makes one small call per tier |
+| **Activity** | Who did what: sign-ins and failed sign-ins, refusals (403), briefs read by a store, briefs generated (with models, tokens, cost, duration), saved, published, unpublished, changes to the models | deletes the events older than a day you pick |
+
+How it is recorded:
+
+- **Activity log** (`storebrief/logger.py`, table `activity`). One row per action, with a status: `Ongoing` when it starts, then `Success` or `Failed` with the error message. So a generation that is still running, or that died with the server, is visible. Values whose key looks like a credential are masked before they are stored. Each event is also printed by `storebrief serve`.
+- **Usage ledger** (table `llm_calls`). One row per LLM call: user, store, day, agent, model, tokens, cost, cache status, latency. It is written even when the generation fails, because a failed run still costs money. Deleting old activity does not touch it.
+- **Model settings** (table `settings`) apply to the web app only. The command line and the benchmark keep reading `config/models.yaml` and `.env`, and their runs are not in the usage ledger.
+
+Five failed sign-ins for one user name within five minutes block that name until five minutes have passed since the last failure. A brief that is already being generated cannot be started a second time (409). A save is refused (409) when someone else changed the brief after you opened it: you then choose between their version and yours.
+
+Users, sessions, briefs, activity, usage and settings live in `data/app.db`. Passwords are stored as scrypt hashes, sessions as an HttpOnly cookie valid for 12 hours. The server listens on localhost only and has no TLS: put it behind a reverse proxy with HTTPS before exposing it. The API is documented at `/api/docs`.
 
 ## Connect your LLM endpoint (OpenAI-compatible: URL + key)
 
@@ -175,9 +191,10 @@ storebrief/
   tools/                retail tools, registry (validation, cache, evidence log), MCP server
   data/                 synthetic data generator with ground truth
   eval/                 metrics, judge, stats, bench runner, HTML report
-  server.py, appdb.py   FastAPI web API; users, sessions and published briefs (data/app.db)
-web/                    Angular front end: sign-in, store view, admin panel, benchmark
-tests/                  34 tests, incl. the full pipeline over HTTP against a mock OpenAI-compatible server
+  server.py, appdb.py   FastAPI web API; users, sessions, briefs, usage ledger, settings (data/app.db)
+  logger.py             activity log: who did what, with status, duration and LLM usage
+web/                    Angular front end: sign-in, store view, admin panel, usage, models, activity, benchmark
+tests/                  44 tests, incl. the full pipeline over HTTP against a mock OpenAI-compatible server
 .env.example            endpoint settings template (copy to .env)
 ```
 

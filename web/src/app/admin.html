@@ -54,6 +54,12 @@
           @if (message()?.saved && next(); as n) {
             <a routerLink="." [queryParams]="{ store: n.store_id }" queryParamsHandling="merge">Next store without a published brief: {{ n.name }}</a>
           }
+          @if (message()?.conflict && draft()) {
+            <span class="choice">
+              <button class="btn quiet small" type="button" (click)="loadTheirs()" [disabled]="!!busy()">Discard mine and load theirs</button>
+              <button class="btn quiet small" type="button" (click)="overwrite()" [disabled]="!!busy() || !valid()">Keep mine as a draft</button>
+            </span>
+          }
         </p>
 
         <div class="generate">

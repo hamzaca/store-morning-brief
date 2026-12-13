@@ -97,6 +97,23 @@ def test_a_failed_model_call_costs_one_agent_not_the_brief(db_path):
     rt.close()
 
 
+def test_cascade_does_not_repeat_a_call_that_failed_on_the_large_model(db_path):
+    """Cascade is for invalid answers. An endpoint that is down fails the same way for the large model."""
+    rt = build_runtime("offline", RunConfig(routing="cascade", cache=False), db_path=db_path)
+    attempts = []
+
+    def fail(req):
+        attempts.append(req.model)
+        raise LLMError("HTTP 503 from mock")
+    _staffing_replies(rt, fail)
+    run = rt.pipeline.run("S03", "2026-11-25")
+    assert attempts == ["sim-small"] and not _staffing(run)["ok"] and not _staffing(run)["escalated"]
+    assert not any("staffing escalated" in e for e in run.cost["events"])
+    _staffing_replies(rt, lambda req: LLMResponse("not json", 10, 5))      # an invalid answer still escalates
+    assert any("staffing escalated" in e for e in rt.pipeline.run("S03", "2026-11-25").cost["events"])
+    rt.close()
+
+
 @pytest.mark.parametrize("calls", [
     {"name": "get_staffing", "args": {"store_id": "S03", "brief_date": "2026-11-25"}},   # one call, no list
     [{"name": "get_staffing", "args": "S03"}],                                            # args not an object

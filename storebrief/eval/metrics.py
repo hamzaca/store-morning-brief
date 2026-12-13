@@ -60,7 +60,7 @@ def numbers_in_text(text: str) -> list[float]:
 
 def _max_key(obj: Any, key: str) -> float:
     if isinstance(obj, dict):
-        return max([float(obj[key])] if isinstance(obj.get(key), (int, float)) else [] +
+        return max(([float(obj[key])] if isinstance(obj.get(key), (int, float)) else []) +
                    [_max_key(v, key) for v in obj.values()], default=0.0)
     if isinstance(obj, list):
         return max((_max_key(v, key) for v in obj), default=0.0)

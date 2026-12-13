@@ -1,0 +1,137 @@
+<h1>Activity</h1>
+<p class="sub lead">Who did what in this app: sign-ins and refusals, briefs read by the stores, briefs generated with their cost, edits, and changes to the models.</p>
+
+@if (s(); as s) {
+  <dl class="stats">
+    <div><dt>Events</dt><dd>{{ s.total | number }}<small>@if (s.first) { since {{ s.first | date: 'd MMM y' }} }</small></dd></div>
+    <div><dt>Today</dt><dd>{{ s.today | number }}</dd></div>
+    <div><dt>Failed or refused</dt><dd>{{ s.failed | number }}</dd></div>
+    <div><dt>Still running</dt><dd>{{ s.ongoing | number }}</dd></div>
+    <div><dt>People</dt><dd>{{ s.per_user.length | number }}</dd></div>
+  </dl>
+  <app-columns [points]="days()" caption="Events per day, over the last 14 days." />
+}
+
+<h2>Events</h2>
+<form class="picker" (submit)="$event.preventDefault()">
+  <label>User
+    <select name="username" [ngModel]="username()" (ngModelChange)="username.set($event)">
+      <option value="">Everyone</option>
+      @for (u of s()?.per_user ?? []; track u.key) { <option [value]="u.key">{{ u.key }}</option> }
+    </select>
+  </label>
+  <label>Action
+    <select name="action" [ngModel]="action()" (ngModelChange)="action.set($event)">
+      <option value="">Every action</option>
+      @for (a of s()?.actions ?? []; track a) { <option [value]="a">{{ words(a) }}</option> }
+    </select>
+  </label>
+  <label>Outcome
+    <select name="status" [ngModel]="status()" (ngModelChange)="status.set($event)">
+      <option value="">Any outcome</option>
+      @for (st of s()?.statuses ?? []; track st) { <option [value]="st">{{ st }}</option> }
+    </select>
+  </label>
+  <label>Store
+    <select name="store" [ngModel]="store()" (ngModelChange)="store.set($event)">
+      <option value="">Every store</option>
+      @for (st of stores(); track st.store_id) { <option [value]="st.store_id">{{ st.name }}</option> }
+    </select>
+  </label>
+  <label>From
+    <input type="date" name="from" [ngModel]="from()" (ngModelChange)="from.set($event)" [max]="to()" />
+  </label>
+  <label>To
+    <input type="date" name="to" [ngModel]="to()" (ngModelChange)="to.set($event)" [min]="from()" />
+  </label>
+  <label>Contains
+    <input type="search" name="search" [ngModel]="search()" (ngModelChange)="search.set($event)" placeholder="A word or a number" />
+  </label>
+  @if (filtered()) { <button class="btn quiet small" type="button" (click)="clear()">Clear filters</button> }
+</form>
+
+@if (logs.error(); as e) {
+  <div class="state error" role="alert">
+    <p>{{ errorText(e) }}</p>
+    <button class="btn" type="button" (click)="logs.reload()">Try again</button>
+  </div>
+} @else if (l(); as l) {
+  <p class="sub" role="status">
+    @if (!l.total) { Nothing has been logged yet. }
+    @else if (!l.filtered_total) { None of the {{ l.total | number }} events match these filters. }
+    @else { {{ offset() + 1 | number }} to {{ offset() + l.logs.length | number }} of {{ l.filtered_total | number }} events{{ filtered() ? ' matching, out of ' + (l.total | number) : '' }}, newest first. }
+  </p>
+  @if (l.logs.length) {
+    <div class="scroll" tabindex="0" role="region" aria-label="Events">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">When</th><th scope="col">User</th><th scope="col">Action</th><th scope="col">Outcome</th>
+            <th scope="col">Store</th><th scope="col">What happened</th><th scope="col" class="n">Took</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of l.logs; track e.id) {
+            <tr>
+              <td class="n" style="text-align: left">{{ e.started | date: 'd MMM, HH:mm:ss' }}</td>
+              <td>{{ e.username }}</td>
+              <th scope="row">{{ words(e.action) }}</th>
+              <td><span [class]="'chip ' + chip(e.status)">{{ e.status }}</span></td>
+              <td>{{ e.store_id }}</td>
+              <td>
+                <details>
+                  <summary>{{ summary(e) || 'Details' }}</summary>
+                  <dl class="detail">
+                    @for (kv of entries(e.detail); track kv[0]) {
+                      <div><dt>{{ kv[0] }}</dt><dd>{{ pretty(kv[1]) }}</dd></div>
+                    }
+                  </dl>
+                </details>
+              </td>
+              <td class="n">@if (seconds(e); as sec) { {{ sec | number: '1.1-1' }} s }</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (l.filtered_total > page) {
+      <div class="pager">
+        <button class="btn quiet small" type="button" (click)="offset.set(offset() - page)" [disabled]="offset() === 0">Newer</button>
+        <button class="btn quiet small" type="button" (click)="offset.set(offset() + page)" [disabled]="offset() + page >= l.filtered_total">Older</button>
+      </div>
+    }
+  }
+} @else {
+  <p class="state loading" role="status">Loading the events</p>
+}
+
+@if (s(); as s) {
+  @if (s.per_user.length) {
+    <h2>By person</h2>
+    <table class="people">
+      <thead>
+        <tr><th scope="col">User</th><th scope="col" class="n">Events</th><th scope="col" class="n">Failed or refused</th><th scope="col" class="n">Last seen</th></tr>
+      </thead>
+      <tbody>
+        @for (u of s.per_user; track u.key) {
+          <tr>
+            <th scope="row"><button class="link" type="button" (click)="username.set(u.key)">{{ u.key }}</button></th>
+            <td class="n">{{ u.n | number }}</td>
+            <td class="n">{{ u.failed | number }}</td>
+            <td class="n">{{ u.last | date: 'd MMM, HH:mm' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <h2>Housekeeping</h2>
+  <p class="sub">Old events can be deleted. The usage and cost figures are kept apart and are not affected.</p>
+  <div class="purge">
+    <label>Delete events from before
+      <input type="date" name="before" [ngModel]="purgeBefore()" (ngModelChange)="purgeBefore.set($event)" />
+    </label>
+    <button class="btn quiet" type="button" (click)="purge()" [disabled]="busy() || !purgeBefore()">Delete old events</button>
+  </div>
+  <p class="message" [class.bad]="message()?.bad" role="status">{{ message()?.text }}</p>
+}

@@ -1,0 +1,61 @@
+<h1>Usage and cost</h1>
+<p class="sub lead">Every model call the agents made for this app: for which store, on which model, asked by whom, and what it cost.</p>
+
+<form class="picker" (submit)="$event.preventDefault()">
+  <label>From
+    <input type="date" name="from" [ngModel]="from()" (ngModelChange)="from.set($event)" [max]="to()" />
+  </label>
+  <label>To
+    <input type="date" name="to" [ngModel]="to()" (ngModelChange)="to.set($event)" [min]="from()" />
+  </label>
+  <div class="row" role="group" aria-label="Period">
+    @for (p of presets; track p.days) {
+      <button class="btn quiet small" type="button" (click)="last(p.days)" [attr.aria-pressed]="isLast(p.days)">{{ p.text }}</button>
+    }
+  </div>
+</form>
+
+@if (usage.error(); as e) {
+  <div class="state error" role="alert">
+    <p>{{ errorText(e) }}</p>
+    <button class="btn" type="button" (click)="usage.reload()">Try again</button>
+  </div>
+} @else if (u(); as u) {
+  @if (!u.total.calls) {
+    <div class="state">
+      <h2>No model calls in this period</h2>
+      <p>Generate a brief in <a routerLink="/admin">Manage briefs</a> and its calls, tokens and cost appear here.</p>
+    </div>
+  } @else {
+    @let t = u.total;
+    <dl class="stats">
+      <div><dt>Cost</dt><dd>{{ t.cost_usd | currency: 'USD' : 'symbol' : '1.2-4' }}
+        <small>{{ t.briefs ? (t.cost_usd / t.briefs | currency: 'USD' : 'symbol' : '1.4-4') + ' a brief' : 'no brief generated' }}</small></dd></div>
+      <div><dt>Briefs generated</dt><dd>{{ t.briefs | number }}<small>{{ u.by_store.length | number }} stores</small></dd></div>
+      <div><dt>Model calls</dt><dd>{{ t.calls | number }}<small>{{ t.cache_hits / t.calls | percent }} answered from cache</small></dd></div>
+      <div><dt>Tokens in</dt><dd>{{ t.input_tokens | number }}<small>{{ t.cached_input_tokens | number }} at the cached price</small></dd></div>
+      <div><dt>Tokens out</dt><dd>{{ t.output_tokens | number }}</dd></div>
+      <div><dt>Saved by caching</dt><dd>{{ t.saved_usd | currency: 'USD' : 'symbol' : '1.2-4' }}</dd></div>
+      <div><dt>Invalid replies</dt><dd>{{ t.invalid_outputs | number }}<small>{{ t.escalations | number }} escalated to the large tier</small></dd></div>
+    </dl>
+    @if (byTokens()) {
+      <p class="note">Nothing was billed in this period: the models in use have no price set. Bars compare tokens instead.
+        Set prices in <a routerLink="/models">Models</a> to see costs.</p>
+    }
+
+    <app-columns [points]="days()" [caption]="(byTokens() ? 'Tokens' : 'Cost') + ' per day.'" />
+
+    <app-usage-table caption="By store" first="Store" [rows]="u.by_store" [names]="storeNames()" [byTokens]="byTokens()" missing="Model checks, no store" />
+    <app-usage-table caption="By model" first="Model" [rows]="u.by_model" [byTokens]="byTokens()" />
+    <app-usage-table caption="By agent" first="Agent" [rows]="u.by_agent" [names]="agentNames()" [byTokens]="byTokens()" />
+    <app-usage-table caption="By user" first="Asked by" [rows]="u.by_user" [byTokens]="byTokens()" />
+    <details>
+      <summary>Day by day, as a table</summary>
+      <app-usage-table caption="By day" first="Day" [rows]="u.by_day" [byTokens]="byTokens()" />
+    </details>
+  }
+  <p class="sub scope">Counted here: briefs generated and model checks run in this app, including runs that failed.
+    Runs from the command line (<code>storebrief brief</code>, <code>storebrief bench</code>) keep their own ledger under <code>runs/</code>.</p>
+} @else {
+  <p class="state loading" role="status">Loading the usage</p>
+}

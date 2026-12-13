@@ -61,9 +61,21 @@ def _cover(stock: float, forecast: float) -> float:
     return round(stock / forecast, 1) if forecast > 0 else 99.0
 
 
+def _clamp(v: Any, lo: int, hi: int) -> int:
+    """A count sent by a model, kept inside what the tool is meant to return (top_n=-1 would return every row but one)."""
+    return max(lo, min(hi, int(v)))
+
+
 class RetailTools:
     def __init__(self, db: RetailDB):
         self.db = db
+
+    def _no_day(self, store_id: str, day: str) -> dict | None:
+        """An error when the store has no rows for that day. Without it a wrong store id or a date outside
+        the data returns an empty list, which an agent reads as "nothing to report"."""
+        if self.db.q("SELECT 1 FROM daily WHERE store_id=? AND date=? LIMIT 1", (store_id, day)):
+            return None
+        return {"error": f"no data for store {store_id} on {day}: check the store id and the brief date"}
 
     def get_store_info(self, store_id: str) -> dict:
         r = self.db.q("SELECT * FROM stores WHERE store_id=?", (store_id,))
@@ -75,6 +87,8 @@ class RetailTools:
 
     def sales_vs_forecast(self, store_id: str, brief_date: str, top_n: int = 8) -> dict:
         y = _yesterday(brief_date)
+        if err := self._no_day(store_id, y):
+            return err
         rows = self.db.q(
             "SELECT d.sku, p.name, p.category, d.forecast, d.sales, d.stock_end FROM daily d JOIN products p USING (sku)"
             " WHERE d.store_id=? AND d.date=?", (store_id, y))
@@ -88,12 +102,14 @@ class RetailTools:
         total_s = sum(r["sales"] for r in rows)
         total_f = sum(r["forecast"] for r in rows)
         top = [{k: r[k] for k in ("sku", "name", "category", "forecast", "sales", "ratio", "delta_units", "on_promo")}
-               for r in rows[: int(top_n)]]
+               for r in rows[: _clamp(top_n, 1, 40)]]
         return {"store_id": store_id, "sales_date": y, "store_total_sales_units": total_s,
                 "store_total_forecast_units": round(total_f, 1), "largest_deviations": top}
 
     def get_stock(self, store_id: str, brief_date: str, sku: str | None = None, max_days_cover: float = 2.0) -> dict:
         y = _yesterday(brief_date)
+        if err := self._no_day(store_id, y):
+            return err
         args: tuple = (store_id, y)
         sql = ("SELECT d.sku, p.name, d.stock_end, d.forecast FROM daily d JOIN products p USING (sku)"
                " WHERE d.store_id=? AND d.date=?")
@@ -124,23 +140,29 @@ class RetailTools:
                 spare = max(0, int(r["stock_end"] - 5 * r["forecast"]))   # keep 5 days for the donor store
                 out.append({"store_id": nb, "name": r["name"], "city": r["city"], "closing_stock": r["stock_end"],
                             "days_of_cover": cov, "transferable_units": spare})
+        if not out:   # an empty list would read as "no neighbour can help"
+            return {"error": f"no stock rows for sku {sku} on {y} in the stores near {store_id}: check the sku"}
         return {"sku": sku, "stock_date": y, "neighbors": out}
 
     def get_sku_history(self, store_id: str, sku: str, brief_date: str, days: int = 10) -> dict:
         end = _yesterday(brief_date)
-        start = (date.fromisoformat(end) - timedelta(days=int(days) - 1)).isoformat()
+        start = (date.fromisoformat(end) - timedelta(days=_clamp(days, 1, 60) - 1)).isoformat()
         rows = self.db.q("SELECT date, forecast, sales, stock_end AS closing_stock FROM daily"
                          " WHERE store_id=? AND sku=? AND date BETWEEN ? AND ? ORDER BY date", (store_id, sku, start, end))
+        if not rows:
+            return {"error": f"no history for sku {sku} at store {store_id} before {brief_date}: check the sku and the date"}
         return {"store_id": store_id, "sku": sku, "history": rows}
 
     def get_active_promos(self, store_id: str, brief_date: str) -> dict:
         y = _yesterday(brief_date)
+        if err := self._no_day(store_id, y):
+            return err
         rows = self.db.q(
             "SELECT pr.sku, p.name, pr.discount_pct, pr.expected_uplift, pr.start, pr.end, d.forecast, d.sales"
             " FROM promos pr JOIN products p USING (sku) JOIN daily d ON d.store_id=pr.store_id AND d.sku=pr.sku AND d.date=?"
             " WHERE pr.store_id=? AND pr.start<=? AND pr.end>=?", (y, store_id, y, y))
         for r in rows:
-            baseline = r["forecast"] / r["expected_uplift"]
+            baseline = r["forecast"] / r["expected_uplift"] if r["expected_uplift"] else 0
             r["realised_uplift"] = round(r["sales"] / baseline, 2) if baseline else None
         return {"store_id": store_id, "sales_date": y, "promos": rows}
 
@@ -152,7 +174,7 @@ class RetailTools:
         gap = r["planned_hours"] - r["required_hours"]
         return {"store_id": store_id, "date": brief_date, "required_hours": r["required_hours"],
                 "planned_hours": r["planned_hours"], "gap_hours": round(gap, 1),
-                "gap_pct": round(100 * gap / r["required_hours"], 1)}
+                "gap_pct": round(100 * gap / r["required_hours"], 1) if r["required_hours"] else 0.0}
 
     def get_weather(self, city: str, brief_date: str) -> dict:
         rows = self.db.q("SELECT date, temp_c, rain_mm, condition FROM weather WHERE city=? AND date IN (?,?) ORDER BY date",
@@ -163,7 +185,7 @@ class RetailTools:
         return {"city": city, "today": t, "yesterday": y, "temp_change_c": round(t["temp_c"] - y["temp_c"], 1)}
 
     def get_local_events(self, city: str, brief_date: str, horizon_days: int = 1) -> dict:
-        end = (date.fromisoformat(brief_date) + timedelta(days=int(horizon_days))).isoformat()
+        end = (date.fromisoformat(brief_date) + timedelta(days=_clamp(horizon_days, 0, 14))).isoformat()
         rows = self.db.q("SELECT date, name, kind, impact, categories FROM events WHERE city=? AND date BETWEEN ? AND ?"
                          " ORDER BY date", (city, brief_date, end))
         for r in rows:

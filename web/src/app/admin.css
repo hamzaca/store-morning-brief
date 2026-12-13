@@ -27,6 +27,6 @@ li:first-child .jersey { background: var(--hivis); color: var(--pitch); }
 #editing:focus { outline: none; }
 .message { min-height: 1.5rem; margin-top: 0.5rem; font-weight: 600; color: var(--good); }
 .message.bad { color: var(--critical); }
-.link { font: inherit; color: var(--pitch); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+.choice { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 .behind { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 0.75rem; }
 .behind > summary { font-weight: 650; color: var(--pitch); }

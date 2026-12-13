@@ -13,6 +13,9 @@ import { Session } from './session';
           <nav aria-label="Main">
             <a routerLink="/admin" queryParamsHandling="preserve" routerLinkActive="on" ariaCurrentWhenActive="page">Manage briefs</a>
             <a routerLink="/" queryParamsHandling="preserve" routerLinkActive="on" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="pathOnly">Store view</a>
+            <a routerLink="/usage" routerLinkActive="on" ariaCurrentWhenActive="page">Usage</a>
+            <a routerLink="/models" routerLinkActive="on" ariaCurrentWhenActive="page">Models</a>
+            <a routerLink="/activity" routerLinkActive="on" ariaCurrentWhenActive="page">Activity</a>
             <a routerLink="/bench" routerLinkActive="on" ariaCurrentWhenActive="page">Benchmark</a>
           </nav>
         }

@@ -69,3 +69,22 @@ def test_tool_cache_is_not_shared_between_databases(db_path, tmp_path):
 def test_registry_survives_args_that_are_not_an_object(db_path):
     reg = ToolRegistry(RetailTools(RetailDB(db_path)))
     assert "missing arguments" in reg.call("get_staffing", "S01", ["get_staffing"])["error"]
+
+
+def test_tools_say_so_when_the_store_day_or_sku_does_not_exist(db_path):
+    """An empty list would read as "nothing to report": a wrong id must come back as an error the agent can fix."""
+    t = RetailTools(RetailDB(db_path))
+    for call in (lambda: t.get_stock("S99", "2026-11-25"), lambda: t.sales_vs_forecast("S03", "2031-01-01"),
+                 lambda: t.get_active_promos("S99", "2026-11-25"), lambda: t.get_sku_history("S03", "NOPE", "2026-11-25"),
+                 lambda: t.get_neighbor_stock("S03", "NOPE", "2026-11-25")):
+        assert "error" in call()
+    assert t.get_stock("S03", "2026-11-25", max_days_cover=-1) == {"store_id": "S03", "stock_date": "2026-11-24", "items": []}
+
+
+def test_tools_keep_counts_sent_by_a_model_inside_bounds(db_path):
+    t = RetailTools(RetailDB(db_path))
+    assert len(t.sales_vs_forecast("S03", "2026-11-25", top_n=-1)["largest_deviations"]) == 1
+    assert len(t.sales_vs_forecast("S03", "2026-11-25", top_n=10**6)["largest_deviations"]) == 40
+    assert len(t.get_sku_history("S03", t.get_stock("S03", "2026-11-25", max_days_cover=99)["items"][0]["sku"],
+                                 "2026-11-25", days=10**6)["history"]) <= 60
+    assert t.get_local_events("Lyon", "2026-11-25", horizon_days=10**6)["to"] == "2026-12-09"

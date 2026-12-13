@@ -83,8 +83,10 @@ def run_agent(env: AgentEnv, role: str, task: str, out_model: Type[BaseModel], *
             res = env.client.chat(messages, role=role, model_alias=model, tracker=env.tracker, meta=meta,
                                   escalated=escalated)
         except LLMError as e:   # one failed call must not kill the other agents of the brief
+            # No cascade here: it is for invalid answers. The provider already retried this call, and
+            # an endpoint that is down or refuses the key fails the same way for the large model.
             result.error = str(e)
-            break
+            return result
         result.latency_ms += res.record.latency_ms
         step += 1
         error = None

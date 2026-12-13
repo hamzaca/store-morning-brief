@@ -63,56 +63,32 @@ def apply_llm_args(a: argparse.Namespace) -> None:
 def _check(a: argparse.Namespace) -> None:
     """One tiny JSON request per tier: is the endpoint reachable, does the key work,
     does the model return parseable JSON, what does a call cost?"""
-    import time
     from .config import endpoint_label, load_settings, resolve_profile
-    from .llm.client import CostTracker, LLMClient
-    from .llm.jsonutil import parse_json
+    from .llm.client import LLMClient
+    from .runtime import check_tiers
     profile = resolve_profile(a.profile)
     settings = load_settings()
     prof = settings.profile(profile)
     print(f"profile: {profile}" + (f"   endpoint: {endpoint_label()}" if profile == "openai" else ""))
-    client = LLMClient(settings, prof)
-    ok_all = True
     if profile == "openai":
         try:
-            ids = client.provider(settings.model(prof.small)).list_models()
+            ids = LLMClient(settings, prof).provider(settings.model(prof.small)).list_models()
             print(f"  /models: {len(ids)} available" + (f" (e.g. {', '.join(ids[:5])})" if ids else ""))
         except Exception as e:  # many servers do not implement /models: not fatal
             print(f"  /models: not available ({type(e).__name__})")
-    seen = set()
-    for tier in ("small", "large", "judge"):
-        alias = getattr(prof, tier)
-        spec = settings.model(alias)
-        if (spec.provider, spec.model) in seen:
-            print(f"  {tier:<5} -> {spec.model} (same as above)")
-            continue
-        seen.add((spec.provider, spec.model))
-        msgs = [{"role": "system", "content": "You are a health check. Reply with one JSON object only."},
-                {"role": "user", "content": 'Reply exactly with {"ok": true, "answer": 42}'}]
-        t = CostTracker()
-        t0 = time.perf_counter()
-        try:
-            res = client.chat(msgs, role="check", model_alias=alias, tracker=t, max_output_tokens=200,
-                              meta={"task": {}}, use_cache=False)
-            try:
-                obj = parse_json(res.text)
-            except ValueError:
-                obj = None
-            good = isinstance(obj, dict) and obj.get("answer") == 42
-            r = t.records[0]
-            prov = client.provider(spec)
-            adapted = [n for n, on in (("no response_format", getattr(prov, "_no_response_format", False)),
-                                       ("max_completion_tokens", getattr(prov, "_use_max_completion", False)),
-                                       ("no temperature", getattr(prov, "_no_temperature", False))) if on]
-            print(f"  {tier:<5} -> {spec.model:<32} {'OK' if good else 'BAD JSON'}  {time.perf_counter() - t0:.1f}s  "
-                  f"{r.input_tokens} in / {r.output_tokens} out  ${r.cost_usd:.6f}"
-                  + (f"  [adapted: {', '.join(adapted)}]" if adapted else ""))
-            if not good:
-                print(f"        reply: {res.text[:200]!r} {r.note}")
-                ok_all = False
-        except Exception as e:
-            ok_all = False
-            print(f"  {tier:<5} -> {spec.model:<32} FAILED: {e}")
+    rows = check_tiers(settings, prof)
+    for r in rows:
+        if r["same_as_above"]:
+            print(f"  {r['tier']:<5} -> {r['model']} (same as above)")
+        elif "error" in r:
+            print(f"  {r['tier']:<5} -> {r['model']:<32} FAILED: {r['error']}")
+        else:
+            print(f"  {r['tier']:<5} -> {r['model']:<32} {'OK' if r['ok'] else 'BAD JSON'}  {r['seconds']:.1f}s  "
+                  f"{r['input_tokens']} in / {r['output_tokens']} out  ${r['cost_usd']:.6f}"
+                  + (f"  [adapted: {', '.join(r['adapted'])}]" if r["adapted"] else ""))
+            if not r["ok"]:
+                print(f"        reply: {r['reply']!r} {r['note']}")
+    ok_all = all(r["ok"] for r in rows)
     print("all good" if ok_all else "some checks failed")
     if not ok_all:
         raise SystemExit(1)

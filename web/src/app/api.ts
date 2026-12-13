@@ -8,6 +8,7 @@ export interface Meta {
   stores: Store[];
   dates: { min: string; max: string };
   routings: string[];
+  default_routing: string;
   issue_types: string[];
   profile: string;
   endpoint: string | null;
@@ -76,6 +77,82 @@ export interface Bench {
   meta: { profile: string; models: Record<string, string>; n_store_days: number; dates: string[] };
 }
 
+/** One line of the usage dashboard: everything spent on one store, model, agent, user or day. */
+export interface UsageRow {
+  key: string | null; provider?: string; calls: number; briefs: number;
+  input_tokens: number; cached_input_tokens: number; output_tokens: number;
+  cost_usd: number; saved_usd: number; cache_hits: number; invalid_outputs: number; escalations: number;
+}
+
+export interface Usage {
+  total: Omit<UsageRow, 'key'>;
+  by_store: UsageRow[]; by_model: UsageRow[]; by_agent: UsageRow[]; by_user: UsageRow[]; by_day: UsageRow[];
+}
+
+/** A model the agents can run on. Prices are USD per 1M tokens. */
+export interface ModelInfo { alias: string; provider: string; model: string; input: number; output: number; cached_input: number | null }
+
+/** An admin's choice for one tier: a catalogue model (alias), or another model of the tier's provider (model + prices). */
+export interface TierModel { alias: string | null; model: string | null; input: number; output: number; cached_input: number | null }
+
+export interface ModelSettings {
+  tiers: Record<string, TierModel>;
+  routing: string;
+  role_tiers: Record<string, string>;
+  budget_usd: number | null;
+  critic: boolean;
+  cache: boolean;
+  max_investigations: number;
+}
+
+export interface Models {
+  profile: string; endpoint: string | null; settings: ModelSettings; problem: string | null;
+  defaults: Record<string, ModelInfo>; active: Record<string, ModelInfo>; catalogue: ModelInfo[];
+  roles: string[]; routings: Record<string, Record<string, string>>;
+}
+
+export interface CheckRow {
+  tier: string; alias: string; provider: string; model: string; ok: boolean; same_as_above: boolean;
+  seconds?: number; input_tokens?: number; output_tokens?: number; cost_usd?: number;
+  adapted?: string[]; reply?: string; note?: string; error?: string;
+}
+
+export interface LogEvent {
+  id: number; started: string; ended: string | null; username: string; action: string;
+  status: 'Ongoing' | 'Success' | 'Failed'; store_id: string | null; detail: Record<string, unknown>;
+}
+
+export interface Logs { logs: LogEvent[]; total: number; filtered_total: number }
+
+export interface LogCount { key: string; n: number; failed: number; last: string }
+
+export interface LogStats {
+  total: number; today: number; failed: number; ongoing: number; first: string | null; last: string | null;
+  per_user: LogCount[]; per_action: LogCount[]; daily: { date: string; n: number; failed: number }[];
+  actions: string[]; statuses: string[];
+}
+
+/** A day as the date inputs and the API write it, in local time. */
+export function isoDay(d: Date): string {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+export function daysAgo(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return isoDay(d);
+}
+
+/** Query parameters without the empty ones: an empty filter means "no filter", not "equal to nothing". */
+export function filled(q: Record<string, string | number | null | undefined>): Record<string, string | number> {
+  return Object.fromEntries(Object.entries(q).filter(([, v]) => v !== '' && v != null)) as Record<string, string | number>;
+}
+
+/** "GenerateBrief" -> "Generate brief" */
+export function words(s: string): string {
+  return label(s.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase());
+}
+
 /** "promo_underperform" -> "Promo underperform" */
 export function label(s: string): string {
   const t = s.replace(/_/g, ' ');
@@ -84,6 +161,11 @@ export function label(s: string): string {
 
 export function show(v: unknown): string {
   return v !== null && typeof v === 'object' ? JSON.stringify(v) : String(v);
+}
+
+/** The server refused a save because the brief changed since it was loaded. */
+export function isConflict(e: unknown): boolean {
+  return e instanceof HttpErrorResponse && e.status === 409;
 }
 
 export function isMissing(e: unknown): boolean {

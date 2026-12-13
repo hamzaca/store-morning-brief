@@ -108,12 +108,19 @@ class CostTracker:
             return [asdict(r) for r in self.records]
 
 
+CUSTOM = "custom"   # routing whose table is given by the caller: 'tiered', with some agents moved to another tier
+
+
 class Router:
-    def __init__(self, strategy: str, profile: Profile):
-        if strategy not in ROUTING:
-            raise ValueError(f"Unknown routing '{strategy}'. Known: {sorted(ROUTING)}")
+    def __init__(self, strategy: str, profile: Profile, role_tiers: dict[str, str] | None = None):
+        if strategy != CUSTOM and strategy not in ROUTING:
+            raise ValueError(f"Unknown routing '{strategy}'. Known: {sorted(ROUTING) + [CUSTOM]}")
+        bad = {r: t for r, t in (role_tiers or {}).items() if r not in AGENT_ROLES or t not in ("small", "large")}
+        if bad:
+            raise ValueError(f"Custom routing maps agents {AGENT_ROLES} to 'small' or 'large', got {bad}")
         self.strategy = strategy
         self.profile = profile
+        self.table = {**ROUTING["tiered"], **(role_tiers or {})} if strategy == CUSTOM else ROUTING[strategy]
 
     @property
     def can_escalate(self) -> bool:
@@ -122,7 +129,7 @@ class Router:
     def tier(self, role: str) -> str:
         if role == "judge":
             return "judge"
-        return ROUTING[self.strategy].get(role, "large")
+        return self.table.get(role, "large")
 
     def model_for(self, role: str, tracker: CostTracker | None = None, escalated: bool = False) -> str:
         tier = "large" if escalated else self.tier(role)
